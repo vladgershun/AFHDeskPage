@@ -1,3 +1,4 @@
+==================== FILE: index.html ====================
 <!doctype html>
 <!-- The AFHDesk landing page: what the product does and how to book a demo. -->
 <html lang="en">
@@ -19,12 +20,1613 @@
       content="Medications, daily care, vitals, incidents and inspection reports in one place."
     />
     <meta name="theme-color" content="#FFFFFF" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PCEtLSBUaGUgQUZIRGVzayBob3VzZSBtYXJrLCBzaG93biBpbiB0aGUgYnJvd3NlciB0YWIuIC0tPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAtMyA0OCA0OCI+CiAgPHBhdGggZD0iTTQgMjAgTDI0IDQgTDQ0IDIwIE0xMSAxNiBWMzIgTTM3IDE2IFYzMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMEVBNUU5IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4KICA8cmVjdCB4PSIyIiB5PSIzMyIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjciIHJ4PSIzLjUiIGZpbGw9IiMzMzQxNTUiIC8+Cjwvc3ZnPgo=" />
-    <style>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="fonts/figtree-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Set before the first paint, so the headline never flashes before it types. -->
+    <script>
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("has-motion");
+      }
+    </script>
+    <script src="menu.js" defer></script>
+    <script src="animations.js" defer></script>
+  </head>
+  <body>
+    <!-- Icons are Material Icons, the same set the App uses. -->
+    <svg class="icon-definitions" aria-hidden="true">
+      <symbol id="logo-mark" viewBox="0 0 48 42">
+        <path
+          d="M4 20 L24 4 L44 20 M11 16 V32 M37 16 V32"
+          fill="none"
+          stroke="#0EA5E9"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <rect x="2" y="33" width="44" height="7" rx="3.5" fill="#334155" />
+      </symbol>
+      <symbol id="icon-residents" viewBox="0 0 24 24">
+        <path
+          d="M9 13.75c-2.34 0-7 1.17-7 3.5V19h14v-1.75c0-2.33-4.66-3.5-7-3.5M4.34 17c.84-.58 2.87-1.25 4.66-1.25s3.82.67 4.66 1.25zM9 12c1.93 0 3.5-1.57 3.5-3.5S10.93 5 9 5 5.5 6.57 5.5 8.5 7.07 12 9 12m0-5c.83 0 1.5.67 1.5 1.5S9.83 10 9 10s-1.5-.67-1.5-1.5S8.17 7 9 7m7.04 6.81c1.16.84 1.96 1.96 1.96 3.44V19h4v-1.75c0-2.02-3.5-3.17-5.96-3.44M15 12c1.93 0 3.5-1.57 3.5-3.5S16.93 5 15 5c-.54 0-1.04.13-1.5.35.63.89 1 1.98 1 3.15s-.37 2.26-1 3.15c.46.22.96.35 1.5.35"
+        />
+      </symbol>
+      <symbol id="icon-home" viewBox="0 0 24 24">
+        <path
+          d="m12 5.69 5 4.5V18h-2v-6H9v6H7v-7.81zM12 3 2 12h3v8h6v-6h2v6h6v-8h3z"
+        />
+      </symbol>
+      <symbol id="icon-incident" viewBox="0 0 24 24">
+        <path
+          d="M12 5.99 19.53 19H4.47zM12 2 1 21h22zm1 14h-2v2h2zm0-6h-2v4h2z"
+        />
+      </symbol>
+      <symbol id="icon-count" viewBox="0 0 24 24">
+        <path
+          d="M20 3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m0 16H4V5h16z"
+        />
+        <path
+          d="M19.41 10.42 17.99 9l-3.17 3.17-1.41-1.42L12 12.16 14.82 15zM5 7h5v2H5zm0 4h5v2H5zm0 4h5v2H5z"
+        />
+      </symbol>
+      <symbol id="icon-due" viewBox="0 0 24 24">
+        <path
+          d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 16H5V10h14zm0-12H5V6h14zm-7 5h5v5h-5z"
+        />
+      </symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24">
+        <path
+          d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 16H5V10h14zm0-12H5V6h14zM9 14H7v-2h2zm4 0h-2v-2h2zm4 0h-2v-2h2zm-8 4H7v-2h2zm4 0h-2v-2h2zm4 0h-2v-2h2z"
+        />
+      </symbol>
+      <symbol id="icon-print" viewBox="0 0 24 24">
+        <path
+          d="M19 8h-1V3H6v5H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3M8 5h8v3H8zm8 12v2H8v-4h8zm2-2v-2H6v2H4v-4c0-.55.45-1 1-1h14c.55 0 1 .45 1 1v4z"
+        />
+      </symbol>
+      <symbol id="icon-bell" viewBox="0 0 24 24">
+        <path
+          d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2m6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5z"
+        />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path
+          d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m4.59-12.42L10 14.17l-2.59-2.58L6 13l4 4 8-8z"
+        />
+      </symbol>
+      <symbol id="icon-vitals" viewBox="0 0 24 24">
+        <path
+          d="M20 4H4c-1.1 0-2 .9-2 2v3h2V6h16v3h2V6c0-1.1-.9-2-2-2m0 14H4v-3H2v3c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-3h-2z"
+        />
+        <path
+          d="M14.89 7.55c-.34-.68-1.45-.68-1.79 0L10 13.76l-1.11-2.21A.988.988 0 0 0 8 11H2v2h5.38l1.72 3.45c.18.34.52.55.9.55s.72-.21.89-.55L14 10.24l1.11 2.21c.17.34.51.55.89.55h6v-2h-5.38z"
+        />
+      </symbol>
+      <symbol id="icon-document" viewBox="0 0 24 24">
+        <path
+          d="M8 16h8v2H8zm0-4h8v2H8zm6-10H6c-1.1 0-2 .9-2 2v16c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm4 18H6V4h7v5h5z"
+        />
+      </symbol>
+      <symbol id="icon-history" viewBox="0 0 24 24">
+        <path
+          d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9m-1 5v5l4.25 2.52.77-1.28-3.52-2.09V8z"
+        />
+      </symbol>
+      <symbol id="icon-task" viewBox="0 0 24 24">
+        <path
+          d="M22 5.18 10.59 16.6l-4.24-4.24 1.41-1.41 2.83 2.83 10-10zm-2.21 5.04c.13.57.21 1.17.21 1.78 0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8c1.58 0 3.04.46 4.28 1.25l1.44-1.44C16.1 2.67 14.13 2 12 2 6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10c0-1.19-.22-2.33-.6-3.39z"
+        />
+      </symbol>
+      <symbol id="icon-medication" viewBox="0 0 24 24">
+        <path
+          d="M10.5 15H8v-3h2.5V9.5h3V12H16v3h-2.5v2.5h-3zM19 8v11c0 1.1-.9 2-2 2H7c-1.1 0-2-.9-2-2V8c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2m-2 0H7v11h10zm1-5H6v2h12z"
+        />
+      </symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24">
+        <path d="M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z" />
+      </symbol>
+      <symbol id="icon-note" viewBox="0 0 24 24">
+        <path
+          d="M19 5v9h-5v5H5V5zm0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h10l6-6V5c0-1.1-.9-2-2-2m-7 11H7v-2h5zm5-4H7V8h10z"
+        />
+      </symbol>
+      <symbol id="icon-alert" viewBox="0 0 24 24">
+        <path
+          d="M10.01 21.01c0 1.1.89 1.99 1.99 1.99s1.99-.89 1.99-1.99zM12 6c2.76 0 5 2.24 5 5v7H7v-7c0-2.76 2.24-5 5-5m0-4.5c-.83 0-1.5.67-1.5 1.5v1.17C7.36 4.85 5 7.65 5 11v6l-2 2v1h18v-1l-2-2v-6c0-3.35-2.36-6.15-5.5-6.83V3c0-.83-.67-1.5-1.5-1.5M11 8h2v4h-2zm0 6h2v2h-2z"
+        />
+      </symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="top-bar">
+      <div class="container top-bar-row">
+        <p>Care Management Software for Adult Family Homes</p>
+        <a href="mailto:support@afhdesk.com">Contact</a
+        ><a class="top-bar-login" href="coming-soon.html">Login</a>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="container header-row">
+        <a class="logo" href="#top" aria-label="AFHDesk home"
+          ><svg aria-hidden="true"><use href="#logo-mark" /></svg
+          ><span>AFH<span class="logo-end">Desk</span></span></a
+        >
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <div class="nav-item">
+            <button
+              class="nav-link"
+              type="button"
+              aria-expanded="false"
+              aria-controls="product-panel"
+            >
+              Product
+            </button>
+            <div class="nav-panel" id="product-panel">
+              <ul class="container">
+                <li>
+                  <a href="#emar"
+                    ><strong>eMAR</strong
+                    ><span
+                      >Run each med pass and see what was given, refused, held
+                      or missed.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="#shift-counts"
+                    ><strong>Shift Counts</strong
+                    ><span
+                      >Count controlled meds with a witness and catch mismatches
+                      right away.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="#ehr"
+                    ><strong>EHR</strong
+                    ><span
+                      >Care plans, assessments, vitals, notes and contacts for
+                      each resident.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="#tasks"
+                    ><strong>Tasks &amp; ADLs</strong
+                    ><span
+                      >Daily care that can ask for a vital, a note or an
+                      amount.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="#calendar"
+                    ><strong>Calendar</strong
+                    ><span
+                      >Appointments, care tasks and home chores on one
+                      calendar.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="#incidents"
+                    ><strong>Incidents</strong
+                    ><span
+                      >Report a fall or med error, then have the owner sign
+                      it.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="#due-dates"
+                    ><strong>Due Dates</strong
+                    ><span
+                      >Assessments, care plan reviews and documents coming
+                      due.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="#inspections"
+                    ><strong>Reports</strong
+                    ><span
+                      >Print the MAR, emergency sheet, care plan and more.</span
+                    ></a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+          <a class="nav-link" href="coming-soon.html">About Us</a>
+          <a class="nav-link" href="pricing.html">Pricing</a>
+          <div class="nav-item">
+            <button
+              class="nav-link"
+              type="button"
+              aria-expanded="false"
+              aria-controls="resources-panel"
+            >
+              Resources
+            </button>
+            <div class="nav-panel" id="resources-panel">
+              <ul class="container">
+                <li>
+                  <a href="#why"
+                    ><strong>Why AFHDesk</strong
+                    ><span>What makes it a fit for a small home.</span></a
+                  >
+                </li>
+                <li>
+                  <a href="#features"
+                    ><strong>All Features</strong
+                    ><span>A quick look at everything in the App.</span></a
+                  >
+                </li>
+                <li>
+                  <a href="#inspections"
+                    ><strong>Inspection Prep</strong
+                    ><span
+                      >How your daily records become the reports you hand
+                      over.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="#demo"
+                    ><strong>Talk to Us</strong
+                    ><span>Ask a question or set up a demo.</span></a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+          <a class="nav-link nav-demo" href="#demo">Book a Demo</a>
+        </nav>
+        <div class="header-buttons">
+          <a class="button button-outline header-demo" href="#demo"
+            >Book a Demo</a
+          >
+          <a class="button button-primary" href="#demo">Get Started</a>
+        </div>
+        <button
+          class="menu-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Menu"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#icon-menu" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="container hero-row">
+          <div class="hero-text">
+            <h1
+              class="headline"
+              aria-label="Software Built for Adult Family Homes"
+            >
+              <span class="headline-line" aria-hidden="true"
+                ><span class="headline-lead">Software Built for</span></span
+              >
+              <span class="headline-line" aria-hidden="true"
+                ><span class="headline-word">Adult Family Homes</span
+                ><svg
+                  class="headline-underline"
+                  viewBox="0 0 400 14"
+                  preserveAspectRatio="none"
+                >
+                  <path d="M4 9C90 3 240 2 396 7" /></svg
+              ></span>
+            </h1>
+            <p class="lead">
+              Medications, daily care, vitals, incidents and inspection reports,
+              all in one place. Your team always knows what's due and what's
+              done.
+            </p>
+            <div class="button-row">
+              <a class="button button-primary" href="#demo">Book a Demo</a>
+              <a class="button button-outline" href="#features">See Features</a>
+            </div>
+          </div>
+
+          <div
+            class="hero-picture"
+            role="img"
+            aria-label="The AFHDesk Residents page on a laptop, showing five residents, what needs attention, today's tasks and the next medications due."
+          >
+            <svg class="hero-house" viewBox="0 0 48 34" aria-hidden="true">
+              <path d="M4 20 L24 4 L44 20 M11 16 V32 M37 16 V32" />
+            </svg>
+            <div class="laptop" aria-hidden="true">
+              <div class="laptop-screen">
+                <div class="app">
+                  <div class="app-bar">
+                    <span>AFHDesk</span
+                    ><span class="app-bar-end"
+                      ><svg class="icon" aria-hidden="true">
+                        <use href="#icon-bell" /></svg
+                      ><b class="avatar avatar-light">MO</b>Maria Owner</span
+                    >
+                  </div>
+                  <div class="app-body">
+                    <ul class="app-menu">
+                      <li>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-home" /></svg
+                        >Home
+                      </li>
+                      <li class="is-selected">
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-residents" /></svg
+                        >Residents
+                      </li>
+                      <li>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-incident" /></svg
+                        >Incidents
+                      </li>
+                      <li>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-count" /></svg
+                        >Shift Count
+                      </li>
+                      <li>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-due" /></svg
+                        >Due Dates
+                      </li>
+                      <li>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-calendar" /></svg
+                        >Calendar
+                      </li>
+                      <li>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-print" /></svg
+                        >Reports
+                      </li>
+                    </ul>
+                    <div class="app-page">
+                      <p class="app-title">Residents</p>
+                      <div class="app-grid">
+                        <div class="panel panel-tall">
+                          <p class="panel-title">
+                            <i class="tint blue"
+                              ><svg class="icon" aria-hidden="true">
+                                <use href="#icon-residents" /></svg></i
+                            >Residents<em class="chip blue">5</em>
+                          </p>
+                          <div class="line">
+                            <b class="avatar">RM</b
+                            ><span
+                              >Rose Miller<small>Room 1 · 84 years</small></span
+                            ><em class="chip blue">Diabetic</em>
+                          </div>
+                          <div class="line">
+                            <b class="avatar">WH</b
+                            ><span
+                              >Walter Hayes<small
+                                >Room 2 · 79 years</small
+                              ></span
+                            >
+                          </div>
+                          <div class="line">
+                            <b class="avatar">JP</b
+                            ><span
+                              >June Park<small>Room 3 · 88 years</small></span
+                            ><em class="chip red">Fall Risk</em>
+                          </div>
+                          <div class="line">
+                            <b class="avatar">HC</b
+                            ><span
+                              >Henry Cole<small>Room 4 · 81 years</small></span
+                            >
+                          </div>
+                          <div class="line">
+                            <b class="avatar">AR</b
+                            ><span
+                              >Alma Reyes<small>Room 5 · 90 years</small></span
+                            >
+                          </div>
+                        </div>
+                        <div class="panel">
+                          <p class="panel-title">
+                            <i class="tint red"
+                              ><svg class="icon" aria-hidden="true">
+                                <use href="#icon-alert" /></svg></i
+                            >Needs Attention<em class="chip red">2</em>
+                          </p>
+                          <div class="line">
+                            <span>Walter Hayes<small>BP 162/94</small></span
+                            ><em class="chip red">Out of range</em>
+                          </div>
+                          <div class="line">
+                            <span
+                              >June Park<small>Metoprolol • 25 mg</small></span
+                            ><em class="chip red">Late</em>
+                          </div>
+                        </div>
+                        <div class="panel">
+                          <p class="panel-title">
+                            <i class="tint green"
+                              ><svg class="icon" aria-hidden="true">
+                                <use href="#icon-task" /></svg></i
+                            >Tasks Today<em class="chip green">2</em>
+                          </p>
+                          <div class="line">
+                            <span>Rose Miller<small>Shower assist</small></span
+                            ><em class="chip green">10:30 AM</em>
+                          </div>
+                          <div class="line">
+                            <span>Henry Cole<small>Short walk</small></span
+                            ><em class="chip green">11:00 AM</em>
+                          </div>
+                        </div>
+                        <div class="panel">
+                          <p class="panel-title">
+                            <i class="tint blue"
+                              ><svg class="icon" aria-hidden="true">
+                                <use href="#icon-medication" /></svg></i
+                            >Meds Due Next<em class="chip blue">2</em>
+                          </p>
+                          <div class="line">
+                            <span
+                              >Rose Miller<small
+                                >Metformin • 500 mg</small
+                              ></span
+                            ><em class="chip blue">12:00 PM</em>
+                          </div>
+                          <div class="line">
+                            <span>June Park<small>Artificial tears</small></span
+                            ><em class="chip blue">12:00 PM</em>
+                          </div>
+                        </div>
+                        <div class="panel">
+                          <p class="panel-title">
+                            <i class="tint violet"
+                              ><svg class="icon" aria-hidden="true">
+                                <use href="#icon-due" /></svg></i
+                            >Appointments<em class="chip violet">2</em>
+                          </p>
+                          <div class="line">
+                            <span>Alma Reyes<small>Checkup</small></span
+                            ><em class="chip violet">Tomorrow</em>
+                          </div>
+                          <div class="line">
+                            <span>Whole Home<small>Fire inspection</small></span
+                            ><em class="chip violet">In 8 days</em>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="float float-alert" aria-hidden="true">
+              <i class="tint red"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#icon-vitals" /></svg></i
+              ><span
+                >Vital Out of Range<strong class="red-text"
+                  >BP 162/94 · Room 2</strong
+                ></span
+              >
+            </div>
+            <div class="float float-dose" aria-hidden="true">
+              <i class="tint green"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" /></svg></i
+              ><span
+                >Dose Recorded<strong class="green-text"
+                  >Lisinopril 10 mg, 8:05 AM</strong
+                ></span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="why" id="why">
+        <div class="container centered">
+          <h2 data-reveal="up">Why Choose AFHDesk</h2>
+          <p class="lead" data-reveal="up">
+            Made for small homes with a hands-on team, not adapted from hospital
+            software.
+          </p>
+          <ul class="pill-row" data-reveal-group>
+            <li>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-check" /></svg
+              >HIPAA-Compliant
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-check" /></svg
+              >Live Alerts
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-check" /></svg
+              >Every Change on Record
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-check" /></svg
+              >Inspection-Ready Reports
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="feature container" id="emar">
+        <div
+          class="picture picture-emar"
+          data-reveal="right"
+          role="img"
+          aria-label="A resident's med pass with one dose given, one late and one still to come, beside a shift count that matches."
+        >
+          <div class="backdrop" aria-hidden="true"></div>
+          <div class="sheet sheet-main" aria-hidden="true">
+            <p class="sheet-title">June Park<small>Med Pass · Today</small></p>
+            <p class="time">8:00 AM</p>
+            <div class="dose is-given">
+              <span
+                >Lisinopril • 10 mg<small
+                  >1 tablet · Taken for: Hypertension</small
+                ></span
+              ><em class="chip green">Given at 8:05 AM</em>
+            </div>
+            <div class="dose is-late">
+              <span
+                >Metoprolol • 25 mg<small
+                  >1 tablet · Taken for: Hypertension</small
+                ></span
+              ><em class="chip red">Late</em>
+            </div>
+            <p class="time">12:00 PM</p>
+            <div class="dose">
+              <span
+                >Artificial tears • 0.5%<small
+                  >1 drop in each eye · Taken for: Dry eyes</small
+                ></span
+              >
+            </div>
+          </div>
+          <div class="sheet sheet-small" aria-hidden="true">
+            <p class="sheet-title">
+              Shift Count<em class="chip green">Matched</em>
+            </p>
+            <p class="count-name">Lorazepam • 0.5 mg</p>
+            <dl class="count">
+              <div>
+                <dt>Expected</dt>
+                <dd>20</dd>
+              </div>
+              <div>
+                <dt>Counted</dt>
+                <dd>20</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+        <div class="feature-text" data-reveal="left">
+          <h2>An eMAR That Keeps Up With Med Pass</h2>
+          <p class="lead">
+            See what's due, record it in a few clicks, and catch late doses
+            before they're missed.
+          </p>
+          <ul class="check-list">
+            <li>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-check" /></svg
+              >Given, Refused, Held and Missed Doses
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-check" /></svg
+              >Allergy and Duplicate Ingredient Warnings
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-check" /></svg
+              >Witnesses and Shift Counts for Controlled Meds
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="feature feature-reversed container" id="ehr">
+        <div
+          class="picture picture-care"
+          data-reveal="left"
+          role="img"
+          aria-label="A blood pressure trend chart, a progress note and a list of today's care tasks for one resident."
+        >
+          <div class="backdrop" aria-hidden="true"></div>
+          <div class="sheet sheet-main" aria-hidden="true">
+            <p class="sheet-title">
+              Blood Pressure<small>Walter Hayes · Last 7 days</small>
+            </p>
+            <p class="reading">
+              162/94 <small>mmHg</small><em class="chip red">Out of range</em>
+            </p>
+            <svg class="trend" viewBox="0 0 400 150">
+              <path class="trend-grid" d="M0 25H400M0 75H400M0 125H400" />
+              <polyline
+                class="trend-top"
+                points="10,64 73,58 137,66 200,55 263,60 327,48 390,24"
+              />
+              <polyline
+                class="trend-bottom"
+                points="10,122 73,119 137,124 200,118 263,120 327,112 390,102"
+              />
+              <circle class="trend-top-dot" cx="390" cy="24" r="6" />
+              <circle class="trend-bottom-dot" cx="390" cy="102" r="6" />
+            </svg>
+          </div>
+          <div class="sheet sheet-note" aria-hidden="true">
+            <p class="sheet-title">Progress Note</p>
+            <p>
+              Ate all of breakfast. Joined the group for music and was in good
+              spirits.
+            </p>
+            <small>9:40 AM · Alex Caregiver</small>
+          </div>
+          <div class="sheet sheet-tasks" aria-hidden="true">
+            <p class="sheet-title">Tasks &amp; ADLs</p>
+            <ul>
+              <li class="is-done">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" /></svg
+                >Morning care
+              </li>
+              <li class="is-done">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" /></svg
+                >Breakfast
+              </li>
+              <li><i class="circle"></i>Short walk</li>
+            </ul>
+          </div>
+        </div>
+        <div class="feature-text" data-reveal="right">
+          <h2>One EHR Chart for Every Resident</h2>
+          <p class="lead">
+            Each resident's care plan, tasks, vitals and notes sit together, so
+            the next shift picks up where the last one left off.
+          </p>
+          <ul class="check-list">
+            <li>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-check" /></svg
+              >Care Plans and Assessments with Review Dates
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-check" /></svg
+              >Vital Trends with Ranges You Set
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-check" /></svg
+              >Progress Notes That Keep Every Edit
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="grid-section container" id="features">
+        <div class="centered">
+          <h2 data-reveal="up">Everything Your Home Runs On</h2>
+          <p class="lead" data-reveal="up">
+            The safety work comes first, with the daily running of the home
+            right beside it.
+          </p>
+        </div>
+        <ul class="card-grid" data-reveal-group>
+          <li id="tasks">
+            <i class="tint blue"
+              ><svg class="icon" aria-hidden="true">
+                <use href="#icon-task" /></svg
+            ></i>
+            <h3>Tasks and ADLs</h3>
+            <p>
+              Daily care lists that can ask for a vital, a note or an amount
+              before they're done.
+            </p>
+          </li>
+          <li>
+            <i class="tint blue"
+              ><svg class="icon" aria-hidden="true">
+                <use href="#icon-bell" /></svg
+            ></i>
+            <h3>Live Alerts</h3>
+            <p>
+              Missed doses, low meds and overdue tasks show up in the app as
+              they happen.
+            </p>
+          </li>
+          <li id="incidents">
+            <i class="tint blue"
+              ><svg class="icon" aria-hidden="true">
+                <use href="#icon-incident" /></svg
+            ></i>
+            <h3>Incident Reports</h3>
+            <p>
+              Staff report what happened. Owners review it and sign on screen.
+            </p>
+          </li>
+          <li id="calendar">
+            <i class="tint blue"
+              ><svg class="icon" aria-hidden="true">
+                <use href="#icon-calendar" /></svg
+            ></i>
+            <h3>Calendar</h3>
+            <p>
+              Appointments, care tasks and home chores in month, week, day or
+              list view.
+            </p>
+          </li>
+          <li id="due-dates">
+            <i class="tint blue"
+              ><svg class="icon" aria-hidden="true">
+                <use href="#icon-due" /></svg
+            ></i>
+            <h3>Due Dates</h3>
+            <p>
+              See which assessments, care plans and documents are overdue or
+              coming up.
+            </p>
+          </li>
+          <li id="shift-counts">
+            <i class="tint blue"
+              ><svg class="icon" aria-hidden="true">
+                <use href="#icon-count" /></svg
+            ></i>
+            <h3>Shift Counts</h3>
+            <p>
+              Count controlled meds with a witness. Owners hear about any
+              mismatch.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="inspections" id="inspections">
+        <svg
+          class="inspections-mark"
+          viewBox="0 0 48 42"
+          aria-hidden="true"
+          data-reveal="draw"
+        >
+          <path pathLength="1" d="M11 32V15L24 4L37 15V32" />
+          <path pathLength="1" d="M4 20L24 4L44 20" />
+          <rect x="2" y="33" width="44" height="7" rx="3.5" />
+        </svg>
+        <div class="inspections-body">
+          <div class="container">
+            <h2 data-reveal="up">Ready When the Inspector Knocks</h2>
+            <p class="lead" data-reveal="up">
+              Records build up as your team works, so there's no binder to catch
+              up on.
+            </p>
+            <ul class="point-row" data-reveal-group>
+              <li>
+                <i class="tint blue"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#icon-bell" /></svg
+                ></i>
+                <div>
+                  <h3>Stay Ahead of Renewals</h3>
+                  <p>
+                    Reminders before licenses, documents and reviews come due.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <i class="tint blue"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#icon-history" /></svg
+                ></i>
+                <div>
+                  <h3>Know Who Did What</h3>
+                  <p>
+                    An audit log records who viewed or changed resident records.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <i class="tint blue"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#icon-print" /></svg
+                ></i>
+                <div>
+                  <h3>Print It on the Spot</h3>
+                  <p>Preview any report, then print it or save it as a PDF.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="hub-card" data-reveal="up">
+              <div
+                class="hub"
+                role="img"
+                aria-label="One resident record produces six reports: medication record, care plan, vital signs, emergency sheet, progress notes and incident report."
+              >
+                <svg
+                  class="hub-lines"
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M50 50V10M50 50V90M50 50L20 30M50 50L80 30M50 50L20 70M50 50L80 70"
+                  />
+                </svg>
+                <div class="hub-center" aria-hidden="true">
+                  <svg><use href="#logo-mark" /></svg>One Record
+                </div>
+                <span class="spoke spoke-1" aria-hidden="true"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#icon-medication" /></svg
+                  >Medication Record</span
+                >
+                <span class="spoke spoke-2" aria-hidden="true"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#icon-document" /></svg
+                  >Care Plan</span
+                >
+                <span class="spoke spoke-3" aria-hidden="true"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#icon-vitals" /></svg
+                  >Vital Signs</span
+                >
+                <span class="spoke spoke-4" aria-hidden="true"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#icon-alert" /></svg
+                  >Emergency Sheet</span
+                >
+                <span class="spoke spoke-5" aria-hidden="true"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#icon-note" /></svg
+                  >Progress Notes</span
+                >
+                <span class="spoke spoke-6" aria-hidden="true"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#icon-incident" /></svg
+                  >Incident Report</span
+                >
+              </div>
+              <div class="hub-text">
+                <h3>Write it once. Print it anywhere it's needed.</h3>
+                <ul class="check-list">
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-check" /></svg
+                    >The Month's Medication Record, with Every Dose Not Given
+                    Listed
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-check" /></svg
+                    >An Emergency Sheet Ready to Go with a Resident to the
+                    Hospital
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-check" /></svg
+                    >Expiring Documents and Shift Counts for the Whole Home
+                  </li>
+                </ul>
+                <a class="text-link" href="#demo">See it in a demo</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo" id="demo">
+        <svg
+          class="demo-wave"
+          viewBox="0 0 1440 60"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d="M0 30C240 0 480 0 720 30S1200 60 1440 30V60H0Z" />
+        </svg>
+        <div class="demo-body">
+          <div class="container centered">
+            <h2 data-reveal="up">See AFHDesk for Your Home</h2>
+            <p class="lead" data-reveal="up">
+              We'll walk you through a med pass, a resident's chart and the
+              reports you print for an inspection.
+            </p>
+            <a
+              class="button button-light"
+              href="mailto:support@afhdesk.com?subject=AFHDesk%20demo"
+              >Book a Demo</a
+            >
+            <p class="demo-email">
+              Or email us at
+              <a href="mailto:support@afhdesk.com">support@afhdesk.com</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <div>
+          <a class="logo" href="#top" aria-label="AFHDesk home">
+            <svg aria-hidden="true"><use href="#logo-mark" /></svg>
+            <span>AFH<span class="logo-end">Desk</span></span>
+          </a>
+          <p>Care Management Software for Adult Family Homes</p>
+        </div>
+        <nav aria-label="Footer">
+          <a href="#emar">eMAR</a>
+          <a href="#ehr">EHR</a>
+          <a href="#features">Features</a>
+          <a href="#inspections">Inspections</a>
+          <a href="pricing.html">Pricing</a><a href="#demo">Book a Demo</a>
+        </nav>
+      </div>
+      <div class="container footer-end">
+        <p>© 2026 AFHDesk</p>
+        <p><a href="mailto:support@afhdesk.com">support@afhdesk.com</a></p>
+        <p>Screens on this page show sample data.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+==================== FILE: pricing.html ====================
+<!doctype html>
+<!-- The pricing page: a cost calculator, what the price includes, how it compares to paper, and common questions. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pricing | AFHDesk</title>
+    <meta
+      name="description"
+      content="Work out what AFHDesk costs for your adult family home with one price that includes everything."
+    />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Set before the first paint, so the sections never flash before they fade in. -->
+    <script>
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("has-motion");
+      }
+    </script>
+    <script src="menu.js" defer></script>
+    <script src="animations.js" defer></script>
+    <script src="pricing.js" defer></script>
+  </head>
+  <body>
+    <!-- Icons are Material Icons, the same set the App uses. -->
+    <svg class="icon-definitions" aria-hidden="true">
+      <symbol id="logo-mark" viewBox="0 0 48 42">
+        <path
+          d="M4 20 L24 4 L44 20 M11 16 V32 M37 16 V32"
+          fill="none"
+          stroke="#0EA5E9"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <rect x="2" y="33" width="44" height="7" rx="3.5" fill="#334155" />
+      </symbol>
+      <symbol id="icon-incident" viewBox="0 0 24 24">
+        <path
+          d="M12 5.99 19.53 19H4.47zM12 2 1 21h22zm1 14h-2v2h2zm0-6h-2v4h2z"
+        />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path
+          d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m4.59-12.42L10 14.17l-2.59-2.58L6 13l4 4 8-8z"
+        />
+      </symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24">
+        <path d="M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z" />
+      </symbol>
+    </svg>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="top-bar">
+      <div class="container top-bar-row">
+        <p>Care Management Software for Adult Family Homes</p>
+        <a href="mailto:support@afhdesk.com">Contact</a
+        ><a class="top-bar-login" href="coming-soon.html">Login</a>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="container header-row">
+        <a class="logo" href="index.html#top" aria-label="AFHDesk home"
+          ><svg aria-hidden="true"><use href="#logo-mark" /></svg
+          ><span>AFH<span class="logo-end">Desk</span></span></a
+        >
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <div class="nav-item">
+            <button
+              class="nav-link"
+              type="button"
+              aria-expanded="false"
+              aria-controls="product-panel"
+            >
+              Product
+            </button>
+            <div class="nav-panel" id="product-panel">
+              <ul class="container">
+                <li>
+                  <a href="index.html#emar"
+                    ><strong>eMAR</strong
+                    ><span
+                      >Run each med pass and see what was given, refused, held
+                      or missed.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="index.html#shift-counts"
+                    ><strong>Shift Counts</strong
+                    ><span
+                      >Count controlled meds with a witness and catch mismatches
+                      right away.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="index.html#ehr"
+                    ><strong>EHR</strong
+                    ><span
+                      >Care plans, assessments, vitals, notes and contacts for
+                      each resident.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="index.html#tasks"
+                    ><strong>Tasks &amp; ADLs</strong
+                    ><span
+                      >Daily care that can ask for a vital, a note or an
+                      amount.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="index.html#calendar"
+                    ><strong>Calendar</strong
+                    ><span
+                      >Appointments, care tasks and home chores on one
+                      calendar.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="index.html#incidents"
+                    ><strong>Incidents</strong
+                    ><span
+                      >Report a fall or med error, then have the owner sign
+                      it.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="index.html#due-dates"
+                    ><strong>Due Dates</strong
+                    ><span
+                      >Assessments, care plan reviews and documents coming
+                      due.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="index.html#inspections"
+                    ><strong>Reports</strong
+                    ><span
+                      >Print the MAR, emergency sheet, care plan and more.</span
+                    ></a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+          <a class="nav-link" href="coming-soon.html">About Us</a>
+          <a class="nav-link" href="pricing.html" aria-current="page"
+            >Pricing</a
+          >
+          <div class="nav-item">
+            <button
+              class="nav-link"
+              type="button"
+              aria-expanded="false"
+              aria-controls="resources-panel"
+            >
+              Resources
+            </button>
+            <div class="nav-panel" id="resources-panel">
+              <ul class="container">
+                <li>
+                  <a href="index.html#why"
+                    ><strong>Why AFHDesk</strong
+                    ><span>What makes it a fit for a small home.</span></a
+                  >
+                </li>
+                <li>
+                  <a href="index.html#features"
+                    ><strong>All Features</strong
+                    ><span>A quick look at everything in the App.</span></a
+                  >
+                </li>
+                <li>
+                  <a href="index.html#inspections"
+                    ><strong>Inspection Prep</strong
+                    ><span
+                      >How your daily records become the reports you hand
+                      over.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="index.html#demo"
+                    ><strong>Talk to Us</strong
+                    ><span>Ask a question or set up a demo.</span></a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+          <a class="nav-link nav-demo" href="index.html#demo">Book a Demo</a>
+        </nav>
+        <div class="header-buttons">
+          <a class="button button-outline header-demo" href="index.html#demo"
+            >Book a Demo</a
+          >
+          <a class="button button-primary" href="index.html#demo"
+            >Get Started</a
+          >
+        </div>
+        <button
+          class="menu-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Menu"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#icon-menu" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="page-title">
+        <div class="container centered">
+          <h1>Clear, Simple Pricing for the Software That Runs Your Home</h1>
+          <p class="lead">
+            Stay on top of meds, keep up with daily care, and be ready for
+            inspections. All for one simple price.
+          </p>
+        </div>
+      </section>
+      <section class="container" id="calculator">
+        <form class="calculator" data-reveal="up">
+          <h2 class="centered calculator-title">What Will It Cost?</h2>
+          <div class="calculator-inputs">
+            <div
+              class="stepper"
+              data-count="residents"
+              role="group"
+              aria-label="Residents"
+            >
+              <p>Residents</p>
+              <div class="stepper-row">
+                <button
+                  type="button"
+                  data-step="-1"
+                  aria-label="Fewer residents"
+                >
+                  &minus;</button
+                ><output aria-live="polite"></output
+                ><button
+                  type="button"
+                  data-step="1"
+                  aria-label="More residents"
+                >
+                  +
+                </button>
+              </div>
+              <small>Count everyone in your care, across all homes.</small>
+            </div>
+            <div
+              class="stepper"
+              data-count="homes"
+              role="group"
+              aria-label="Homes"
+            >
+              <p>Homes</p>
+              <div class="stepper-row">
+                <button type="button" data-step="-1" aria-label="Fewer homes">
+                  &minus;</button
+                ><output aria-live="polite"></output
+                ><button type="button" data-step="1" aria-label="More homes">
+                  +
+                </button>
+              </div>
+              <small>Each home has its own residents and records.</small>
+            </div>
+          </div>
+          <div class="calculator-total" aria-live="polite">
+            <p class="total">
+              <span class="total-label">Monthly total</span
+              ><span class="total-amount"></span> a month
+            </p>
+            <p class="total-custom" hidden>
+              <span class="total-label">Monthly total</span
+              ><span class="total-amount-custom">Let's Talk</span> We'll work
+              out a price on a call.
+            </p>
+            <p class="total-basis">
+              <span data-price="includedResidents"></span> residents included
+              for each home, then <span data-price="perExtraResident"></span> a
+              month for each one more.
+            </p>
+            <a class="text-link" href="index.html#demo">Book a call</a>
+          </div>
+        </form>
+      </section>
+      <section class="container plans" aria-label="What you get">
+        <ul class="plan-grid" data-reveal-group>
+          <li class="is-featured">
+            <h2>AFHDesk</h2>
+            <p>Every feature, for your whole home.</p>
+            <p class="plan-price">
+              <span class="plan-amount"
+                ><span data-price="perHome"></span
+              ></span>
+              per home, per month
+            </p>
+            <p class="plan-extra">
+              Includes <span data-price="includedResidents"></span> residents,
+              then <span data-price="perExtraResident"></span> for each one more
+            </p>
+            <a class="button button-primary" href="index.html#demo"
+              >Get Started</a
+            >
+            <ul class="check-list">
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" /></svg
+                >eMAR and Med Pass
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" /></svg
+                >Shift Counts for Controlled Meds
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" /></svg
+                >EHR with Care Plans and Assessments
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" /></svg
+                >Vitals, Trends and Ranges
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" /></svg
+                >Progress Notes and Contacts
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" /></svg
+                >Tasks and ADLs
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" /></svg
+                >Calendar and Appointments
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" /></svg
+                >Home Chores
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" /></svg
+                >Incident Reports with Owner Signature
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" /></svg
+                >Due Dates Page
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" /></svg
+                >Printed Reports and PDFs
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" /></svg
+                >Live Alerts and Audit Log
+              </li>
+            </ul>
+          </li>
+          <li>
+            <h2>Large Homes</h2>
+            <p>For bigger homes and owners with several.</p>
+            <p class="plan-price">
+              <span class="plan-amount">Let's Talk</span> Custom price
+            </p>
+            <p class="plan-extra">
+              Over <span data-price="mostResidents"></span> residents, or more
+              than <span data-price="mostHomes"></span> homes
+            </p>
+            <a class="button button-outline" href="index.html#demo"
+              >Book a Call</a
+            >
+            <ul class="check-list">
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" /></svg
+                >Every AFHDesk Feature
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" /></svg
+                >One Price Across Your Homes
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" /></svg
+                >All Your Homes in One Account
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+      <section class="contrast">
+        <div class="container contrast-row">
+          <div data-reveal="right">
+            <h2>Paper Costs More Than You Think</h2>
+            <p class="lead">
+              A binder can't tell you a dose is late or a care plan is due for
+              review. You find out later, often when someone asks to see the
+              record.
+            </p>
+            <p class="lead">
+              AFHDesk keeps the record while your team works and speaks up when
+              something needs attention.
+            </p>
+            <a class="button button-primary" href="index.html#demo"
+              >Book a Demo</a
+            >
+          </div>
+          <div class="picture contrast-cards" data-reveal="left">
+            <div class="backdrop" aria-hidden="true"></div>
+            <div class="sheet contrast-paper">
+              <h3>
+                <i class="tint red"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#icon-incident" /></svg></i
+                >On Paper
+              </h3>
+              <ul>
+                <li>
+                  <strong>Missed Doses Found Late</strong
+                  ><span
+                    >Nobody sees the gap until someone checks the sheet</span
+                  >
+                </li>
+                <li>
+                  <strong>Hours in the Binder</strong
+                  ><span>Pages to find and copy before an inspection</span>
+                </li>
+                <li>
+                  <strong>No Clear History</strong
+                  ><span>Hard to tell who changed what, or when</span>
+                </li>
+                <li>
+                  <strong>Dates That Slip By</strong
+                  ><span>Reviews and renewals live on a wall calendar</span>
+                </li>
+              </ul>
+            </div>
+            <div class="sheet contrast-app">
+              <h3>
+                <i class="tint blue"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#icon-check" /></svg></i
+                >With AFHDesk
+              </h3>
+              <p class="contrast-price">
+                <span data-price="perHome"></span> a month
+              </p>
+              <ul>
+                <li>
+                  <strong>Late Doses Flagged</strong
+                  ><span
+                    >Staff get an alert while there is still time to act</span
+                  >
+                </li>
+                <li>
+                  <strong>Reports Ready to Print</strong
+                  ><span
+                    >Pick a resident and dates, then print or save a PDF</span
+                  >
+                </li>
+                <li>
+                  <strong>Every Change Logged</strong
+                  ><span>See who recorded or edited it, and when</span>
+                </li>
+                <li>
+                  <strong>Reminders Before Due Dates</strong
+                  ><span
+                    >For care plans, assessments, documents and licenses</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="container faq">
+        <h2 class="centered" data-reveal="up">Common Questions</h2>
+        <div data-reveal="up">
+          <details>
+            <summary>Do any features cost extra?</summary>
+            <p>
+              No. Every feature in AFHDesk today is included in the one price.
+            </p>
+          </details>
+          <details>
+            <summary>
+              What if I have more than
+              <span data-price="includedResidents"></span> residents?
+            </summary>
+            <p>
+              You pay <span data-price="perExtraResident"></span> more a month
+              for each one. Over <span data-price="mostResidents"></span>, we
+              set a price together on a call.
+            </p>
+          </details>
+          <details>
+            <summary>Can I run more than one home?</summary>
+            <p>
+              Yes. Each home keeps its own residents and records, and owners
+              switch between homes from the side menu.
+            </p>
+          </details>
+          <details>
+            <summary>Do I need to install anything?</summary>
+            <p>No. AFHDesk runs in your web browser.</p>
+          </details>
+          <details>
+            <summary>Does it connect to my pharmacy?</summary>
+            <p>
+              Not yet. You add medications yourself, with a drug search that
+              fills in names and strengths.
+            </p>
+          </details>
+          <details>
+            <summary>Can I print records for an inspection?</summary>
+            <p>
+              Yes. Preview the medication record, care plan, vitals, notes and
+              more, then print them or save them as PDFs.
+            </p>
+          </details>
+          <details>
+            <summary>How do alerts reach my team?</summary>
+            <p>
+              They show up live inside AFHDesk. Email and text alerts are not
+              available yet.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="demo">
+        <svg
+          class="demo-wave"
+          viewBox="0 0 1440 60"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d="M0 30C240 0 480 0 720 30S1200 60 1440 30V60H0Z" />
+        </svg>
+        <div class="demo-body">
+          <div class="container centered">
+            <h2 data-reveal="up">See It Before You Decide</h2>
+            <p class="lead" data-reveal="up">
+              We'll show you a med pass, a resident's chart and the reports you
+              print for an inspection.
+            </p>
+            <a class="button button-light" href="index.html#demo"
+              >Book a Demo</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <div>
+          <a class="logo" href="index.html#top" aria-label="AFHDesk home">
+            <svg aria-hidden="true"><use href="#logo-mark" /></svg>
+            <span>AFH<span class="logo-end">Desk</span></span>
+          </a>
+          <p>Care Management Software for Adult Family Homes</p>
+        </div>
+        <nav aria-label="Footer">
+          <a href="index.html#emar">eMAR</a>
+          <a href="index.html#ehr">EHR</a>
+          <a href="index.html#features">Features</a>
+          <a href="index.html#inspections">Inspections</a>
+          <a href="pricing.html">Pricing</a
+          ><a href="index.html#demo">Book a Demo</a>
+        </nav>
+      </div>
+      <div class="container footer-end">
+        <p>© 2026 AFHDesk</p>
+        <p><a href="mailto:support@afhdesk.com">support@afhdesk.com</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+==================== FILE: coming-soon.html ====================
+<!doctype html>
+<!-- Where header links lead until their own pages are built. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Coming Soon | AFHDesk</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="coming-soon container centered">
+      <a class="logo" href="index.html" aria-label="AFHDesk home"
+        ><img src="favicon.svg" alt="" width="34" height="34" /><span
+          >AFH<span class="logo-end">Desk</span></span
+        ></a
+      >
+      <h1>Coming Soon</h1>
+      <p class="lead">
+        We're still working on this page. A demo is the best way to see AFHDesk
+        today.
+      </p>
+      <div class="button-row">
+        <a class="button button-primary" href="index.html#demo">Book a Demo</a>
+        <a class="button button-outline" href="index.html">Back to Home</a>
+      </div>
+    </main>
+  </body>
+</html>
+
+==================== FILE: styles.css ====================
 /* All styles for the landing page: brand colors, layout, and the product pictures drawn in HTML. */
 @font-face {
   font-family: "Figtree";
-  src: url("data:font/woff2;base64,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") format("woff2");
+  src: url("fonts/figtree-latin.woff2") format("woff2");
   font-weight: 400 700;
   font-display: swap;
 }
@@ -331,7 +1933,8 @@ a {
   cursor: pointer;
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link[aria-current] {
   color: var(--blue-deep);
 }
 
@@ -1124,6 +2727,14 @@ a {
   color: #e0f2fe;
 }
 
+.demo-email {
+  margin-top: 20px;
+}
+
+.demo-email a {
+  color: #fff;
+}
+
 .demo :focus-visible {
   outline-color: #fff;
 }
@@ -1371,6 +2982,300 @@ a {
   }
 }
 
+/* Pricing page */
+
+.page-title h1 {
+  max-width: 20em;
+  margin-inline: auto;
+}
+
+.page-title {
+  padding-block: clamp(56px, 7vw, 96px) clamp(112px, 12vw, 168px);
+  background: linear-gradient(180deg, var(--blue-tint), var(--blue-wash));
+}
+
+.calculator {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px clamp(32px, 5vw, 72px);
+  margin-top: clamp(-104px, -7vw, -64px);
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-large);
+  background: #fff;
+  box-shadow: var(--shadow-large);
+}
+
+.calculator-title {
+  grid-column: 1 / -1;
+}
+
+.calculator-inputs {
+  display: grid;
+  gap: 24px;
+}
+
+.stepper p {
+  padding: 0;
+  font-weight: 600;
+}
+
+.stepper-row {
+  display: flex;
+  gap: 8px;
+  margin-block: 8px 6px;
+}
+
+.stepper button,
+.stepper output {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 52px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.375rem;
+}
+
+.stepper button {
+  cursor: pointer;
+}
+
+.stepper button:hover:enabled {
+  border-color: var(--blue-deep);
+}
+
+.stepper button:disabled {
+  color: #94a3b8;
+  cursor: default;
+}
+
+.stepper output {
+  width: 72px;
+  border-color: #7dd3fc;
+  background: var(--blue-tint);
+  font-weight: 600;
+}
+
+.calculator-total {
+  padding-left: clamp(32px, 5vw, 72px);
+  border-left: 1px solid var(--line);
+}
+
+.total,
+.total-custom {
+  color: var(--muted);
+}
+
+.total[hidden],
+.total-custom[hidden] {
+  display: none;
+}
+
+.total-label {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.total-amount-custom {
+  display: block;
+}
+
+.total-amount,
+.total-amount-custom {
+  color: var(--ink);
+  font-size: clamp(2.75rem, 5vw, 3.75rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.total-basis {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.plans {
+  padding-block: clamp(56px, 7vw, 96px);
+}
+
+.plan-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.plan-grid > .is-featured .check-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+
+.plan-grid > li {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-large);
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.06);
+}
+
+.plan-grid > .is-featured {
+  border: 2px solid var(--blue);
+  box-shadow: var(--shadow-large);
+}
+
+.plan-grid h2 {
+  font-size: 1.5rem;
+}
+
+.plan-grid h2 + p,
+.plan-extra {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.plan-price {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.plan-amount {
+  display: block;
+  font-size: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.plan-extra {
+  font-size: 0.9375rem;
+}
+
+.plan-grid .button {
+  margin-top: 24px;
+}
+
+.contrast {
+  padding-block: var(--section-space);
+  background: var(--page);
+}
+
+.contrast-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(40px, 6vw, 88px);
+}
+
+.contrast .button {
+  margin-top: 32px;
+}
+
+.contrast-cards {
+  padding: 72px 6% 32px;
+}
+
+.contrast-cards .sheet {
+  width: 84%;
+  padding: 24px;
+}
+
+.contrast-cards .contrast-paper {
+  padding-bottom: 40px;
+  background: #fef2f2;
+}
+
+.contrast-app {
+  margin: -16px 0 0 auto;
+}
+
+.contrast h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contrast-price {
+  margin-top: 14px;
+  color: var(--muted);
+}
+
+.contrast-price span {
+  color: var(--ink);
+  font-size: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.contrast li {
+  position: relative;
+  margin-top: 14px;
+  padding-left: 20px;
+}
+
+.contrast li::before {
+  content: "";
+  position: absolute;
+  top: 0.45em;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.contrast-paper li::before {
+  background: #ef4444;
+}
+
+.contrast li strong {
+  display: block;
+  font-weight: 500;
+}
+
+.contrast li span {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.faq {
+  padding-top: var(--section-space);
+}
+
+.faq {
+  max-width: 860px;
+  padding-bottom: var(--section-space);
+}
+
+.faq div {
+  margin-top: 32px;
+}
+
+.faq details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq summary {
+  padding-block: 18px;
+  font-size: 1.125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.faq summary:hover {
+  color: var(--blue-deep);
+}
+
+.faq details p {
+  padding-bottom: 20px;
+  color: var(--muted);
+}
+
 /* Tablets and phones */
 @media (max-width: 960px) {
   .hero-row,
@@ -1465,7 +3370,29 @@ a {
   }
 }
 
+@media (max-width: 960px) {
+  .plan-grid,
+  .contrast-row,
+  .calculator {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .calculator-total {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
 @media (max-width: 600px) {
+  .contrast-cards {
+    padding-inline: 12px;
+  }
+
+  .contrast-cards .sheet {
+    width: 94%;
+    padding-inline: 18px;
+  }
+
   .top-bar p,
   .header-demo {
     display: none;
@@ -1586,964 +3513,8 @@ a {
     transition: none;
   }
 }
-</style>
-    <!-- Set before the first paint, so the headline never flashes before it types. -->
-    <script>
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        document.documentElement.classList.add("has-motion");
-      }
-    </script>
-  </head>
-  <body>
-    <!-- Icons are Material Icons, the same set the App uses. -->
-    <svg class="icon-definitions" aria-hidden="true">
-      <symbol id="logo-mark" viewBox="0 0 48 42">
-        <path
-          d="M4 20 L24 4 L44 20 M11 16 V32 M37 16 V32"
-          fill="none"
-          stroke="#0EA5E9"
-          stroke-width="5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-        <rect x="2" y="33" width="44" height="7" rx="3.5" fill="#334155" />
-      </symbol>
-      <symbol id="icon-residents" viewBox="0 0 24 24">
-        <path
-          d="M9 13.75c-2.34 0-7 1.17-7 3.5V19h14v-1.75c0-2.33-4.66-3.5-7-3.5M4.34 17c.84-.58 2.87-1.25 4.66-1.25s3.82.67 4.66 1.25zM9 12c1.93 0 3.5-1.57 3.5-3.5S10.93 5 9 5 5.5 6.57 5.5 8.5 7.07 12 9 12m0-5c.83 0 1.5.67 1.5 1.5S9.83 10 9 10s-1.5-.67-1.5-1.5S8.17 7 9 7m7.04 6.81c1.16.84 1.96 1.96 1.96 3.44V19h4v-1.75c0-2.02-3.5-3.17-5.96-3.44M15 12c1.93 0 3.5-1.57 3.5-3.5S16.93 5 15 5c-.54 0-1.04.13-1.5.35.63.89 1 1.98 1 3.15s-.37 2.26-1 3.15c.46.22.96.35 1.5.35"
-        />
-      </symbol>
-      <symbol id="icon-home" viewBox="0 0 24 24">
-        <path
-          d="m12 5.69 5 4.5V18h-2v-6H9v6H7v-7.81zM12 3 2 12h3v8h6v-6h2v6h6v-8h3z"
-        />
-      </symbol>
-      <symbol id="icon-incident" viewBox="0 0 24 24">
-        <path
-          d="M12 5.99 19.53 19H4.47zM12 2 1 21h22zm1 14h-2v2h2zm0-6h-2v4h2z"
-        />
-      </symbol>
-      <symbol id="icon-count" viewBox="0 0 24 24">
-        <path
-          d="M20 3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m0 16H4V5h16z"
-        />
-        <path
-          d="M19.41 10.42 17.99 9l-3.17 3.17-1.41-1.42L12 12.16 14.82 15zM5 7h5v2H5zm0 4h5v2H5zm0 4h5v2H5z"
-        />
-      </symbol>
-      <symbol id="icon-due" viewBox="0 0 24 24">
-        <path
-          d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 16H5V10h14zm0-12H5V6h14zm-7 5h5v5h-5z"
-        />
-      </symbol>
-      <symbol id="icon-calendar" viewBox="0 0 24 24">
-        <path
-          d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 16H5V10h14zm0-12H5V6h14zM9 14H7v-2h2zm4 0h-2v-2h2zm4 0h-2v-2h2zm-8 4H7v-2h2zm4 0h-2v-2h2zm4 0h-2v-2h2z"
-        />
-      </symbol>
-      <symbol id="icon-print" viewBox="0 0 24 24">
-        <path
-          d="M19 8h-1V3H6v5H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3M8 5h8v3H8zm8 12v2H8v-4h8zm2-2v-2H6v2H4v-4c0-.55.45-1 1-1h14c.55 0 1 .45 1 1v4z"
-        />
-      </symbol>
-      <symbol id="icon-bell" viewBox="0 0 24 24">
-        <path
-          d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2m6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5z"
-        />
-      </symbol>
-      <symbol id="icon-check" viewBox="0 0 24 24">
-        <path
-          d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m4.59-12.42L10 14.17l-2.59-2.58L6 13l4 4 8-8z"
-        />
-      </symbol>
-      <symbol id="icon-vitals" viewBox="0 0 24 24">
-        <path
-          d="M20 4H4c-1.1 0-2 .9-2 2v3h2V6h16v3h2V6c0-1.1-.9-2-2-2m0 14H4v-3H2v3c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-3h-2z"
-        />
-        <path
-          d="M14.89 7.55c-.34-.68-1.45-.68-1.79 0L10 13.76l-1.11-2.21A.988.988 0 0 0 8 11H2v2h5.38l1.72 3.45c.18.34.52.55.9.55s.72-.21.89-.55L14 10.24l1.11 2.21c.17.34.51.55.89.55h6v-2h-5.38z"
-        />
-      </symbol>
-      <symbol id="icon-document" viewBox="0 0 24 24">
-        <path
-          d="M8 16h8v2H8zm0-4h8v2H8zm6-10H6c-1.1 0-2 .9-2 2v16c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm4 18H6V4h7v5h5z"
-        />
-      </symbol>
-      <symbol id="icon-history" viewBox="0 0 24 24">
-        <path
-          d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9m-1 5v5l4.25 2.52.77-1.28-3.52-2.09V8z"
-        />
-      </symbol>
-      <symbol id="icon-task" viewBox="0 0 24 24">
-        <path
-          d="M22 5.18 10.59 16.6l-4.24-4.24 1.41-1.41 2.83 2.83 10-10zm-2.21 5.04c.13.57.21 1.17.21 1.78 0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8c1.58 0 3.04.46 4.28 1.25l1.44-1.44C16.1 2.67 14.13 2 12 2 6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10c0-1.19-.22-2.33-.6-3.39z"
-        />
-      </symbol>
-      <symbol id="icon-medication" viewBox="0 0 24 24">
-        <path
-          d="M10.5 15H8v-3h2.5V9.5h3V12H16v3h-2.5v2.5h-3zM19 8v11c0 1.1-.9 2-2 2H7c-1.1 0-2-.9-2-2V8c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2m-2 0H7v11h10zm1-5H6v2h12z"
-        />
-      </symbol>
-      <symbol id="icon-menu" viewBox="0 0 24 24">
-        <path d="M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z" />
-      </symbol>
-      <symbol id="icon-note" viewBox="0 0 24 24">
-        <path
-          d="M19 5v9h-5v5H5V5zm0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h10l6-6V5c0-1.1-.9-2-2-2m-7 11H7v-2h5zm5-4H7V8h10z"
-        />
-      </symbol>
-      <symbol id="icon-alert" viewBox="0 0 24 24">
-        <path
-          d="M10.01 21.01c0 1.1.89 1.99 1.99 1.99s1.99-.89 1.99-1.99zM12 6c2.76 0 5 2.24 5 5v7H7v-7c0-2.76 2.24-5 5-5m0-4.5c-.83 0-1.5.67-1.5 1.5v1.17C7.36 4.85 5 7.65 5 11v6l-2 2v1h18v-1l-2-2v-6c0-3.35-2.36-6.15-5.5-6.83V3c0-.83-.67-1.5-1.5-1.5M11 8h2v4h-2zm0 6h2v2h-2z"
-        />
-      </symbol>
-    </svg>
 
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <div class="top-bar">
-      <div class="container top-bar-row">
-        <p>Care management software for adult family homes</p>
-        <a href="#demo">Contact</a
-        ><a class="top-bar-login" href="#demo">Login</a>
-      </div>
-    </div>
-    <header class="site-header">
-      <div class="container header-row">
-        <a class="logo" href="#top" aria-label="AFHDesk home"
-          ><svg aria-hidden="true"><use href="#logo-mark" /></svg
-          ><span>AFH<span class="logo-end">Desk</span></span></a
-        >
-        <nav class="site-nav" id="site-nav" aria-label="Main">
-          <div class="nav-item">
-            <button
-              class="nav-link"
-              type="button"
-              aria-expanded="false"
-              aria-controls="product-panel"
-            >
-              Product
-            </button>
-            <div class="nav-panel" id="product-panel">
-              <ul class="container">
-                <li>
-                  <a href="#emar"
-                    ><strong>eMAR</strong
-                    ><span
-                      >Run each med pass and see what was given, refused, held
-                      or missed.</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="#shift-counts"
-                    ><strong>Shift Counts</strong
-                    ><span
-                      >Count controlled meds with a witness and catch mismatches
-                      right away.</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="#daily-care"
-                    ><strong>EHR</strong
-                    ><span
-                      >Care plans, assessments, vitals, notes and contacts for
-                      each resident.</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="#tasks"
-                    ><strong>Tasks &amp; ADLs</strong
-                    ><span
-                      >Daily care that can ask for a vital, a note or an
-                      amount.</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="#calendar"
-                    ><strong>Calendar</strong
-                    ><span
-                      >Appointments, care tasks and home chores on one
-                      calendar.</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="#incidents"
-                    ><strong>Incidents</strong
-                    ><span
-                      >Report a fall or med error, then have the owner sign
-                      it.</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="#due-dates"
-                    ><strong>Due Dates</strong
-                    ><span
-                      >Assessments, care plan reviews and documents coming
-                      due.</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="#inspections"
-                    ><strong>Reports</strong
-                    ><span
-                      >Print the MAR, emergency sheet, care plan and more.</span
-                    ></a
-                  >
-                </li>
-              </ul>
-            </div>
-          </div>
-          <a class="nav-link" href="#demo">About Us</a>
-          <a class="nav-link" href="#demo">Pricing</a>
-          <div class="nav-item">
-            <button
-              class="nav-link"
-              type="button"
-              aria-expanded="false"
-              aria-controls="resources-panel"
-            >
-              Resources
-            </button>
-            <div class="nav-panel" id="resources-panel">
-              <ul class="container">
-                <li>
-                  <a href="#why"
-                    ><strong>Why AFHDesk</strong
-                    ><span>What makes it a fit for a small home.</span></a
-                  >
-                </li>
-                <li>
-                  <a href="#features"
-                    ><strong>All Features</strong
-                    ><span>A quick look at everything in the App.</span></a
-                  >
-                </li>
-                <li>
-                  <a href="#inspections"
-                    ><strong>Inspection Prep</strong
-                    ><span
-                      >How your daily records become the reports you hand
-                      over.</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="#demo"
-                    ><strong>Talk to Us</strong
-                    ><span>Ask a question or set up a demo.</span></a
-                  >
-                </li>
-              </ul>
-            </div>
-          </div>
-          <a class="nav-link nav-demo" href="#demo">Book a Demo</a>
-        </nav>
-        <div class="header-buttons">
-          <a class="button button-outline header-demo" href="#demo"
-            >Book a Demo</a
-          >
-          <a class="button button-primary" href="#demo">Get Started</a>
-        </div>
-        <button
-          class="menu-button"
-          type="button"
-          aria-expanded="false"
-          aria-controls="site-nav"
-          aria-label="Menu"
-        >
-          <svg class="icon" aria-hidden="true"><use href="#icon-menu" /></svg>
-        </button>
-      </div>
-    </header>
-
-    <main id="main">
-      <section class="hero" id="top">
-        <div class="container hero-row">
-          <div class="hero-text">
-            <h1
-              class="headline"
-              aria-label="Software Built for Adult Family Homes"
-            >
-              <span class="headline-line" aria-hidden="true"
-                ><span class="headline-lead">Software Built for</span></span
-              >
-              <span class="headline-line" aria-hidden="true"
-                ><span class="headline-word">Adult Family Homes</span
-                ><svg
-                  class="headline-underline"
-                  viewBox="0 0 400 14"
-                  preserveAspectRatio="none"
-                >
-                  <path d="M4 9C90 3 240 2 396 7" /></svg
-              ></span>
-            </h1>
-            <p class="lead">
-              Medications, daily care, vitals, incidents and inspection reports,
-              all in one place. Your team always knows what's due and what's
-              done.
-            </p>
-            <div class="button-row">
-              <a class="button button-primary" href="#demo">Book a Demo</a>
-              <a class="button button-outline" href="#features">See Features</a>
-            </div>
-          </div>
-
-          <div
-            class="hero-picture"
-            role="img"
-            aria-label="The AFHDesk Residents page on a laptop, showing five residents, what needs attention, today's tasks and the next medications due."
-          >
-            <svg class="hero-house" viewBox="0 0 48 34" aria-hidden="true">
-              <path d="M4 20 L24 4 L44 20 M11 16 V32 M37 16 V32" />
-            </svg>
-            <div class="laptop" aria-hidden="true">
-              <div class="laptop-screen">
-                <div class="app">
-                  <div class="app-bar">
-                    <span>AFHDesk</span
-                    ><span class="app-bar-end"
-                      ><svg class="icon" aria-hidden="true">
-                        <use href="#icon-bell" /></svg
-                      ><b class="avatar avatar-light">MO</b>Maria Owner</span
-                    >
-                  </div>
-                  <div class="app-body">
-                    <ul class="app-menu">
-                      <li>
-                        <svg class="icon" aria-hidden="true">
-                          <use href="#icon-home" /></svg
-                        >Home
-                      </li>
-                      <li class="is-selected">
-                        <svg class="icon" aria-hidden="true">
-                          <use href="#icon-residents" /></svg
-                        >Residents
-                      </li>
-                      <li>
-                        <svg class="icon" aria-hidden="true">
-                          <use href="#icon-incident" /></svg
-                        >Incidents
-                      </li>
-                      <li>
-                        <svg class="icon" aria-hidden="true">
-                          <use href="#icon-count" /></svg
-                        >Shift Count
-                      </li>
-                      <li>
-                        <svg class="icon" aria-hidden="true">
-                          <use href="#icon-due" /></svg
-                        >Due Dates
-                      </li>
-                      <li>
-                        <svg class="icon" aria-hidden="true">
-                          <use href="#icon-calendar" /></svg
-                        >Calendar
-                      </li>
-                      <li>
-                        <svg class="icon" aria-hidden="true">
-                          <use href="#icon-print" /></svg
-                        >Reports
-                      </li>
-                    </ul>
-                    <div class="app-page">
-                      <p class="app-title">Residents</p>
-                      <div class="app-grid">
-                        <div class="panel panel-tall">
-                          <p class="panel-title">
-                            <i class="tint blue"
-                              ><svg class="icon" aria-hidden="true">
-                                <use href="#icon-residents" /></svg></i
-                            >Residents<em class="chip blue">5</em>
-                          </p>
-                          <div class="line">
-                            <b class="avatar">RM</b
-                            ><span
-                              >Rose Miller<small>Room 1 · 84 years</small></span
-                            ><em class="chip blue">Diabetic</em>
-                          </div>
-                          <div class="line">
-                            <b class="avatar">WH</b
-                            ><span
-                              >Walter Hayes<small
-                                >Room 2 · 79 years</small
-                              ></span
-                            >
-                          </div>
-                          <div class="line">
-                            <b class="avatar">JP</b
-                            ><span
-                              >June Park<small>Room 3 · 88 years</small></span
-                            ><em class="chip red">Fall Risk</em>
-                          </div>
-                          <div class="line">
-                            <b class="avatar">HC</b
-                            ><span
-                              >Henry Cole<small>Room 4 · 81 years</small></span
-                            >
-                          </div>
-                          <div class="line">
-                            <b class="avatar">AR</b
-                            ><span
-                              >Alma Reyes<small>Room 5 · 90 years</small></span
-                            >
-                          </div>
-                        </div>
-                        <div class="panel">
-                          <p class="panel-title">
-                            <i class="tint red"
-                              ><svg class="icon" aria-hidden="true">
-                                <use href="#icon-alert" /></svg></i
-                            >Needs Attention<em class="chip red">2</em>
-                          </p>
-                          <div class="line">
-                            <span>Walter Hayes<small>BP 162/94</small></span
-                            ><em class="chip red">Out of range</em>
-                          </div>
-                          <div class="line">
-                            <span
-                              >June Park<small>Metoprolol • 25 mg</small></span
-                            ><em class="chip red">Late</em>
-                          </div>
-                        </div>
-                        <div class="panel">
-                          <p class="panel-title">
-                            <i class="tint green"
-                              ><svg class="icon" aria-hidden="true">
-                                <use href="#icon-task" /></svg></i
-                            >Tasks Today<em class="chip green">2</em>
-                          </p>
-                          <div class="line">
-                            <span>Rose Miller<small>Shower assist</small></span
-                            ><em class="chip green">10:30 AM</em>
-                          </div>
-                          <div class="line">
-                            <span>Henry Cole<small>Short walk</small></span
-                            ><em class="chip green">11:00 AM</em>
-                          </div>
-                        </div>
-                        <div class="panel">
-                          <p class="panel-title">
-                            <i class="tint blue"
-                              ><svg class="icon" aria-hidden="true">
-                                <use href="#icon-medication" /></svg></i
-                            >Meds Due Next<em class="chip blue">2</em>
-                          </p>
-                          <div class="line">
-                            <span
-                              >Rose Miller<small
-                                >Metformin • 500 mg</small
-                              ></span
-                            ><em class="chip blue">12:00 PM</em>
-                          </div>
-                          <div class="line">
-                            <span>June Park<small>Artificial tears</small></span
-                            ><em class="chip blue">12:00 PM</em>
-                          </div>
-                        </div>
-                        <div class="panel">
-                          <p class="panel-title">
-                            <i class="tint violet"
-                              ><svg class="icon" aria-hidden="true">
-                                <use href="#icon-due" /></svg></i
-                            >Appointments<em class="chip violet">2</em>
-                          </p>
-                          <div class="line">
-                            <span>Alma Reyes<small>Checkup</small></span
-                            ><em class="chip violet">Tomorrow</em>
-                          </div>
-                          <div class="line">
-                            <span>Whole Home<small>Fire inspection</small></span
-                            ><em class="chip violet">In 8 days</em>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="laptop-base"></div>
-            </div>
-            <div class="float float-alert" aria-hidden="true">
-              <i class="tint red"
-                ><svg class="icon" aria-hidden="true">
-                  <use href="#icon-vitals" /></svg></i
-              ><span
-                >Vital Out of Range<strong class="red-text"
-                  >BP 162/94 · Room 2</strong
-                ></span
-              >
-            </div>
-            <div class="float float-dose" aria-hidden="true">
-              <i class="tint green"
-                ><svg class="icon" aria-hidden="true">
-                  <use href="#icon-check" /></svg></i
-              ><span
-                >Dose Recorded<strong class="green-text"
-                  >Lisinopril 10 mg, 8:05 AM</strong
-                ></span
-              >
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="why" id="why">
-        <div class="container centered">
-          <h2 data-reveal="up">Why Choose AFHDesk</h2>
-          <p class="lead" data-reveal="up">
-            Made for small homes with a hands-on team, not adapted from hospital
-            software.
-          </p>
-          <ul class="pill-row" data-reveal-group>
-            <li>
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-check" /></svg
-              >HIPAA-Compliant
-            </li>
-            <li>
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-check" /></svg
-              >Live Alerts
-            </li>
-            <li>
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-check" /></svg
-              >Every Change on Record
-            </li>
-            <li>
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-check" /></svg
-              >Inspection-Ready Reports
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="feature container" id="emar">
-        <div
-          class="picture picture-emar"
-          data-reveal="right"
-          role="img"
-          aria-label="A resident's med pass with one dose given, one late and one still to come, beside a shift count that matches."
-        >
-          <div class="backdrop" aria-hidden="true"></div>
-          <div class="sheet sheet-main" aria-hidden="true">
-            <p class="sheet-title">June Park<small>Med Pass · Today</small></p>
-            <p class="time">8:00 AM</p>
-            <div class="dose is-given">
-              <span
-                >Lisinopril • 10 mg<small
-                  >1 tablet · Taken for: Hypertension</small
-                ></span
-              ><em class="chip green">Given at 8:05 AM</em>
-            </div>
-            <div class="dose is-late">
-              <span
-                >Metoprolol • 25 mg<small
-                  >1 tablet · Taken for: Hypertension</small
-                ></span
-              ><em class="chip red">Late</em>
-            </div>
-            <p class="time">12:00 PM</p>
-            <div class="dose">
-              <span
-                >Artificial tears • 0.5%<small
-                  >1 drop in each eye · Taken for: Dry eyes</small
-                ></span
-              >
-            </div>
-          </div>
-          <div class="sheet sheet-small" aria-hidden="true">
-            <p class="sheet-title">
-              Shift Count<em class="chip green">Matched</em>
-            </p>
-            <p class="count-name">Lorazepam • 0.5 mg</p>
-            <dl class="count">
-              <div>
-                <dt>Expected</dt>
-                <dd>20</dd>
-              </div>
-              <div>
-                <dt>Counted</dt>
-                <dd>20</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-        <div class="feature-text" data-reveal="left">
-          <h2>An eMAR That Keeps Up With Med Pass</h2>
-          <p class="lead">
-            See what's due, record it in a few clicks, and catch late doses
-            before they're missed.
-          </p>
-          <ul class="check-list">
-            <li>
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-check" /></svg
-              >Given, refused, held and missed doses
-            </li>
-            <li>
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-check" /></svg
-              >Allergy and duplicate ingredient warnings
-            </li>
-            <li>
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-check" /></svg
-              >Witnesses and shift counts for controlled meds
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="feature feature-reversed container" id="daily-care">
-        <div
-          class="picture picture-care"
-          data-reveal="left"
-          role="img"
-          aria-label="A blood pressure trend chart, a progress note and a list of today's care tasks for one resident."
-        >
-          <div class="backdrop" aria-hidden="true"></div>
-          <div class="sheet sheet-main" aria-hidden="true">
-            <p class="sheet-title">
-              Blood Pressure<small>Walter Hayes · Last 7 days</small>
-            </p>
-            <p class="reading">
-              162/94 <small>mmHg</small><em class="chip red">Out of range</em>
-            </p>
-            <svg class="trend" viewBox="0 0 400 150">
-              <path class="trend-grid" d="M0 25H400M0 75H400M0 125H400" />
-              <polyline
-                class="trend-top"
-                points="10,64 73,58 137,66 200,55 263,60 327,48 390,24"
-              />
-              <polyline
-                class="trend-bottom"
-                points="10,122 73,119 137,124 200,118 263,120 327,112 390,102"
-              />
-              <circle class="trend-top-dot" cx="390" cy="24" r="6" />
-              <circle class="trend-bottom-dot" cx="390" cy="102" r="6" />
-            </svg>
-          </div>
-          <div class="sheet sheet-note" aria-hidden="true">
-            <p class="sheet-title">Progress Note</p>
-            <p>
-              Ate all of breakfast. Joined the group for music and was in good
-              spirits.
-            </p>
-            <small>9:40 AM · Alex Caregiver</small>
-          </div>
-          <div class="sheet sheet-tasks" aria-hidden="true">
-            <p class="sheet-title">Tasks &amp; ADLs</p>
-            <ul>
-              <li class="is-done">
-                <svg class="icon" aria-hidden="true">
-                  <use href="#icon-check" /></svg
-                >Morning care
-              </li>
-              <li class="is-done">
-                <svg class="icon" aria-hidden="true">
-                  <use href="#icon-check" /></svg
-                >Breakfast
-              </li>
-              <li><i class="circle"></i>Short walk</li>
-            </ul>
-          </div>
-        </div>
-        <div class="feature-text" data-reveal="right">
-          <h2>Daily Care in One Chart</h2>
-          <p class="lead">
-            Each resident's care plan, tasks, vitals and notes sit together, so
-            the next shift picks up where the last one left off.
-          </p>
-          <ul class="check-list">
-            <li>
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-check" /></svg
-              >Care plans and assessments with review dates
-            </li>
-            <li>
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-check" /></svg
-              >Vital trends with ranges you set
-            </li>
-            <li>
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-check" /></svg
-              >Progress notes that keep every edit
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="grid-section container" id="features">
-        <div class="centered">
-          <h2 data-reveal="up">Everything Your Home Runs On</h2>
-          <p class="lead" data-reveal="up">
-            The safety work comes first, with the daily running of the home
-            right beside it.
-          </p>
-        </div>
-        <ul class="card-grid" data-reveal-group>
-          <li id="tasks">
-            <i class="tint blue"
-              ><svg class="icon" aria-hidden="true">
-                <use href="#icon-task" /></svg
-            ></i>
-            <h3>Tasks and ADLs</h3>
-            <p>
-              Daily care lists that can ask for a vital, a note or an amount
-              before they're done.
-            </p>
-          </li>
-          <li>
-            <i class="tint blue"
-              ><svg class="icon" aria-hidden="true">
-                <use href="#icon-bell" /></svg
-            ></i>
-            <h3>Live Alerts</h3>
-            <p>
-              Missed doses, low meds and overdue tasks show up in the app as
-              they happen.
-            </p>
-          </li>
-          <li id="incidents">
-            <i class="tint blue"
-              ><svg class="icon" aria-hidden="true">
-                <use href="#icon-incident" /></svg
-            ></i>
-            <h3>Incident Reports</h3>
-            <p>
-              Staff report what happened. Owners review it and sign on screen.
-            </p>
-          </li>
-          <li id="calendar">
-            <i class="tint blue"
-              ><svg class="icon" aria-hidden="true">
-                <use href="#icon-calendar" /></svg
-            ></i>
-            <h3>Calendar</h3>
-            <p>
-              Appointments, care tasks and home chores in month, week, day or
-              list view.
-            </p>
-          </li>
-          <li id="due-dates">
-            <i class="tint blue"
-              ><svg class="icon" aria-hidden="true">
-                <use href="#icon-due" /></svg
-            ></i>
-            <h3>Due Dates</h3>
-            <p>
-              See which assessments, care plans and documents are overdue or
-              coming up.
-            </p>
-          </li>
-          <li id="shift-counts">
-            <i class="tint blue"
-              ><svg class="icon" aria-hidden="true">
-                <use href="#icon-count" /></svg
-            ></i>
-            <h3>Shift Counts</h3>
-            <p>
-              Count controlled meds with a witness. Owners hear about any
-              mismatch.
-            </p>
-          </li>
-        </ul>
-      </section>
-
-      <section class="inspections" id="inspections">
-        <svg
-          class="inspections-mark"
-          viewBox="0 0 48 42"
-          aria-hidden="true"
-          data-reveal="draw"
-        >
-          <path pathLength="1" d="M11 32V15L24 4L37 15V32" />
-          <path pathLength="1" d="M4 20L24 4L44 20" />
-          <rect x="2" y="33" width="44" height="7" rx="3.5" />
-        </svg>
-        <div class="inspections-body">
-          <div class="container">
-            <h2 data-reveal="up">Ready When the Inspector Knocks</h2>
-            <p class="lead" data-reveal="up">
-              Records build up as your team works, so there's no binder to catch
-              up on.
-            </p>
-            <ul class="point-row" data-reveal-group>
-              <li>
-                <i class="tint blue"
-                  ><svg class="icon" aria-hidden="true">
-                    <use href="#icon-bell" /></svg
-                ></i>
-                <div>
-                  <h3>Stay Ahead of Renewals</h3>
-                  <p>
-                    Reminders before licenses, documents and reviews come due.
-                  </p>
-                </div>
-              </li>
-              <li>
-                <i class="tint blue"
-                  ><svg class="icon" aria-hidden="true">
-                    <use href="#icon-history" /></svg
-                ></i>
-                <div>
-                  <h3>Know Who Did What</h3>
-                  <p>
-                    An audit log records who viewed or changed resident records.
-                  </p>
-                </div>
-              </li>
-              <li>
-                <i class="tint blue"
-                  ><svg class="icon" aria-hidden="true">
-                    <use href="#icon-print" /></svg
-                ></i>
-                <div>
-                  <h3>Print It on the Spot</h3>
-                  <p>Preview any report, then print it or save it as a PDF.</p>
-                </div>
-              </li>
-            </ul>
-
-            <div class="hub-card" data-reveal="up">
-              <div
-                class="hub"
-                role="img"
-                aria-label="One resident record produces six reports: medication record, care plan, vital signs, emergency sheet, progress notes and incident report."
-              >
-                <svg
-                  class="hub-lines"
-                  viewBox="0 0 100 100"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M50 50V10M50 50V90M50 50L20 30M50 50L80 30M50 50L20 70M50 50L80 70"
-                  />
-                </svg>
-                <div class="hub-center" aria-hidden="true">
-                  <svg><use href="#logo-mark" /></svg>One Record
-                </div>
-                <span class="spoke spoke-1" aria-hidden="true"
-                  ><svg class="icon" aria-hidden="true">
-                    <use href="#icon-medication" /></svg
-                  >Medication Record</span
-                >
-                <span class="spoke spoke-2" aria-hidden="true"
-                  ><svg class="icon" aria-hidden="true">
-                    <use href="#icon-document" /></svg
-                  >Care Plan</span
-                >
-                <span class="spoke spoke-3" aria-hidden="true"
-                  ><svg class="icon" aria-hidden="true">
-                    <use href="#icon-vitals" /></svg
-                  >Vital Signs</span
-                >
-                <span class="spoke spoke-4" aria-hidden="true"
-                  ><svg class="icon" aria-hidden="true">
-                    <use href="#icon-alert" /></svg
-                  >Emergency Sheet</span
-                >
-                <span class="spoke spoke-5" aria-hidden="true"
-                  ><svg class="icon" aria-hidden="true">
-                    <use href="#icon-note" /></svg
-                  >Progress Notes</span
-                >
-                <span class="spoke spoke-6" aria-hidden="true"
-                  ><svg class="icon" aria-hidden="true">
-                    <use href="#icon-incident" /></svg
-                  >Incident Report</span
-                >
-              </div>
-              <div class="hub-text">
-                <h3>Write it once. Print it anywhere it's needed.</h3>
-                <ul class="check-list">
-                  <li>
-                    <svg class="icon" aria-hidden="true">
-                      <use href="#icon-check" /></svg
-                    >The month's medication record, with every dose not given
-                    listed
-                  </li>
-                  <li>
-                    <svg class="icon" aria-hidden="true">
-                      <use href="#icon-check" /></svg
-                    >An emergency sheet ready to go with a resident to the
-                    hospital
-                  </li>
-                  <li>
-                    <svg class="icon" aria-hidden="true">
-                      <use href="#icon-check" /></svg
-                    >Expiring documents and shift counts for the whole home
-                  </li>
-                </ul>
-                <a class="text-link" href="#demo">See it in a demo</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="demo" id="demo">
-        <svg
-          class="demo-wave"
-          viewBox="0 0 1440 60"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path d="M0 30C240 0 480 0 720 30S1200 60 1440 30V60H0Z" />
-        </svg>
-        <div class="demo-body">
-          <div class="container centered">
-            <h2 data-reveal="up">See AFHDesk for Your Home</h2>
-            <p class="lead" data-reveal="up">
-              We'll walk you through a med pass, a resident's chart and the
-              reports you print for an inspection.
-            </p>
-            <!-- The only place the demo email address is set. -->
-            <a
-              class="button button-light"
-              href="mailto:demo@afhdesk.example?subject=AFHDesk%20demo"
-              >Book a Demo</a
-            >
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-row">
-        <div>
-          <a class="logo" href="#top" aria-label="AFHDesk home">
-            <svg aria-hidden="true"><use href="#logo-mark" /></svg>
-            <span>AFH<span class="logo-end">Desk</span></span>
-          </a>
-          <p>Care management software for adult family homes.</p>
-        </div>
-        <nav aria-label="Footer">
-          <a href="#emar">eMAR</a>
-          <a href="#daily-care">Daily Care</a>
-          <a href="#features">Features</a>
-          <a href="#inspections">Inspections</a>
-          <a href="#demo">Book a Demo</a>
-        </nav>
-      </div>
-      <div class="container footer-end">
-        <p>© 2026 AFHDesk</p>
-        <p>Screens on this page show sample data.</p>
-      </div>
-    </footer>
-  <script>
-{
+==================== FILE: menu.js ====================
 // Runs the header: the Product and Resources dropdowns, and the menu on small screens.
 const hoverCloseDelayMs = 150;
 const menuButton = document.querySelector(".menu-button");
@@ -2656,11 +3627,9 @@ document.addEventListener("keydown", (event) => {
 wideScreen.addEventListener("change", () => {
   setMenuOpen(false);
 });
-}
-</script>
-<script>
-{
-// Types the hero headline and fades sections in as they scroll into view, only when the visitor allows motion.
+
+==================== FILE: animations.js ====================
+// Types the headline on pages that have one, and fades sections in as they scroll into view, only when the visitor allows motion.
 const rollingWords = ["Med Passes", "Daily Care", "Inspections"];
 const typeDelayMs = 55;
 const startDelayMs = 400;
@@ -2770,10 +3739,204 @@ function revealOnScroll() {
 }
 
 if (document.documentElement.classList.contains("has-motion")) {
-  playHeadline();
+  if (headline) {
+    playHeadline();
+  }
   revealOnScroll();
 }
+
+==================== FILE: pricing.js ====================
+// Sets the price and runs the monthly cost calculator.
+const pricing = { perHome: 79, perExtraResident: 10, includedResidents: 6 };
+// Anything above these limits is priced on a call.
+const largestPriced = { residents: 20, homes: 2 };
+
+const calculator = document.querySelector(".calculator");
+const counts = { residents: pricing.includedResidents, homes: 1 };
+const dollars = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 0,
+});
+
+function countLabel(kind) {
+  const isAboveLimit = counts[kind] > largestPriced[kind];
+  return isAboveLimit ? `${largestPriced[kind]}+` : String(counts[kind]);
 }
-</script>
-</body>
-</html>
+
+function monthlyCost(residentCount, homeCount) {
+  const includedResidents = homeCount * pricing.includedResidents;
+  const extraResidents = Math.max(0, residentCount - includedResidents);
+  return (
+    homeCount * pricing.perHome + extraResidents * pricing.perExtraResident
+  );
+}
+
+// Every home has at least one resident.
+function lowestCount(kind) {
+  return kind === "residents" ? counts.homes : 1;
+}
+
+function highestCount(kind) {
+  return largestPriced[kind] + 1;
+}
+
+function showCalculator() {
+  for (const kind of Object.keys(counts)) {
+    const stepper = calculator.querySelector(`[data-count="${kind}"]`);
+    stepper.querySelector("output").textContent = countLabel(kind);
+    stepper.querySelector("[data-step='-1']").disabled =
+      counts[kind] <= lowestCount(kind);
+    stepper.querySelector("[data-step='1']").disabled =
+      counts[kind] >= highestCount(kind);
+  }
+
+  const isCustom = Object.keys(counts).some(
+    (kind) => counts[kind] > largestPriced[kind],
+  );
+  calculator.querySelector(".total").hidden = isCustom;
+  calculator.querySelector(".total-custom").hidden = !isCustom;
+  calculator.querySelector(".total-amount").textContent = dollars.format(
+    monthlyCost(counts.residents, counts.homes),
+  );
+}
+
+function changeCount(kind, step) {
+  const changedCount = counts[kind] + step;
+  if (changedCount < lowestCount(kind) || changedCount > highestCount(kind)) {
+    return;
+  }
+  counts[kind] = changedCount;
+  counts.residents = Math.max(counts.residents, counts.homes);
+  showCalculator();
+}
+
+function showPrices() {
+  const priceText = {
+    perHome: dollars.format(pricing.perHome),
+    perExtraResident: dollars.format(pricing.perExtraResident),
+    includedResidents: String(pricing.includedResidents),
+    mostResidents: String(largestPriced.residents),
+    mostHomes: String(largestPriced.homes),
+  };
+  for (const element of document.querySelectorAll("[data-price]")) {
+    element.textContent = priceText[element.dataset.price];
+  }
+}
+
+calculator.addEventListener("click", (event) => {
+  const stepButton = event.target.closest("[data-step]");
+  if (stepButton) {
+    const { count } = stepButton.closest("[data-count]").dataset;
+    changeCount(count, Number(stepButton.dataset.step));
+  }
+});
+
+showPrices();
+showCalculator();
+
+==================== FILE: favicon.svg ====================
+<!-- The AFHDesk house mark, shown in the browser tab. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -3 48 48">
+  <path d="M4 20 L24 4 L44 20 M11 16 V32 M37 16 V32" fill="none" stroke="#0EA5E9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="2" y="33" width="44" height="7" rx="3.5" fill="#334155" />
+</svg>
+
+==================== FILE: .gitignore ====================
+.DS_Store
+.env*
+
+==================== FILE: fonts/OFL.txt ====================
+Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
