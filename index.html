@@ -1,751 +1,989 @@
-<!DOCTYPE html>
+<!doctype html>
+<!-- The AFHDesk landing page: what the product does and how to book a demo. -->
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AFHDesk — The Adult Family Home Marketplace</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --white: #FFFFFF;
-    --off-white: #F7F9FC;
-    --ink: #111827;
-    --ink-soft: #374151;
-    --ink-muted: #6B7280;
-    --sky: #0EA5E9;
-    --sky-mid: #0284C7;
-    --sky-dark: #0369A1;
-    --sky-light: #E0F2FE;
-    --sky-pale: #F0F9FF;
-    --slate: #334155;
-    --slate-mid: #475569;
-    --slate-light: #F1F5F9;
-    --slate-border: #E2E8F0;
-    --slate-border-dark: #CBD5E1;
-  }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AFHDesk | Care Management Software for Adult Family Homes</title>
+    <meta
+      name="description"
+      content="AFHDesk keeps medications, daily care, vitals, incidents and inspection reports in one place for adult family homes."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="AFHDesk | Care Management Software for Adult Family Homes"
+    />
+    <meta
+      property="og:description"
+      content="Medications, daily care, vitals, incidents and inspection reports in one place."
+    />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="fonts/figtree-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Set before the first paint, so the headline never flashes before it types. -->
+    <script>
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("has-motion");
+      }
+    </script>
+    <script src="menu.js" defer></script>
+    <script src="animations.js" defer></script>
+  </head>
+  <body>
+    <!-- Icons are Material Icons, the same set the App uses. -->
+    <svg class="icon-definitions" aria-hidden="true">
+      <symbol id="logo-mark" viewBox="0 0 48 42">
+        <path
+          d="M4 20 L24 4 L44 20 M11 16 V32 M37 16 V32"
+          fill="none"
+          stroke="#0EA5E9"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <rect x="2" y="33" width="44" height="7" rx="3.5" fill="#334155" />
+      </symbol>
+      <symbol id="icon-residents" viewBox="0 0 24 24">
+        <path
+          d="M9 13.75c-2.34 0-7 1.17-7 3.5V19h14v-1.75c0-2.33-4.66-3.5-7-3.5M4.34 17c.84-.58 2.87-1.25 4.66-1.25s3.82.67 4.66 1.25zM9 12c1.93 0 3.5-1.57 3.5-3.5S10.93 5 9 5 5.5 6.57 5.5 8.5 7.07 12 9 12m0-5c.83 0 1.5.67 1.5 1.5S9.83 10 9 10s-1.5-.67-1.5-1.5S8.17 7 9 7m7.04 6.81c1.16.84 1.96 1.96 1.96 3.44V19h4v-1.75c0-2.02-3.5-3.17-5.96-3.44M15 12c1.93 0 3.5-1.57 3.5-3.5S16.93 5 15 5c-.54 0-1.04.13-1.5.35.63.89 1 1.98 1 3.15s-.37 2.26-1 3.15c.46.22.96.35 1.5.35"
+        />
+      </symbol>
+      <symbol id="icon-home" viewBox="0 0 24 24">
+        <path
+          d="m12 5.69 5 4.5V18h-2v-6H9v6H7v-7.81zM12 3 2 12h3v8h6v-6h2v6h6v-8h3z"
+        />
+      </symbol>
+      <symbol id="icon-incident" viewBox="0 0 24 24">
+        <path
+          d="M12 5.99 19.53 19H4.47zM12 2 1 21h22zm1 14h-2v2h2zm0-6h-2v4h2z"
+        />
+      </symbol>
+      <symbol id="icon-count" viewBox="0 0 24 24">
+        <path
+          d="M20 3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m0 16H4V5h16z"
+        />
+        <path
+          d="M19.41 10.42 17.99 9l-3.17 3.17-1.41-1.42L12 12.16 14.82 15zM5 7h5v2H5zm0 4h5v2H5zm0 4h5v2H5z"
+        />
+      </symbol>
+      <symbol id="icon-due" viewBox="0 0 24 24">
+        <path
+          d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 16H5V10h14zm0-12H5V6h14zm-7 5h5v5h-5z"
+        />
+      </symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24">
+        <path
+          d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 16H5V10h14zm0-12H5V6h14zM9 14H7v-2h2zm4 0h-2v-2h2zm4 0h-2v-2h2zm-8 4H7v-2h2zm4 0h-2v-2h2zm4 0h-2v-2h2z"
+        />
+      </symbol>
+      <symbol id="icon-print" viewBox="0 0 24 24">
+        <path
+          d="M19 8h-1V3H6v5H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3M8 5h8v3H8zm8 12v2H8v-4h8zm2-2v-2H6v2H4v-4c0-.55.45-1 1-1h14c.55 0 1 .45 1 1v4z"
+        />
+      </symbol>
+      <symbol id="icon-bell" viewBox="0 0 24 24">
+        <path
+          d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2m6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5z"
+        />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path
+          d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m4.59-12.42L10 14.17l-2.59-2.58L6 13l4 4 8-8z"
+        />
+      </symbol>
+      <symbol id="icon-vitals" viewBox="0 0 24 24">
+        <path
+          d="M20 4H4c-1.1 0-2 .9-2 2v3h2V6h16v3h2V6c0-1.1-.9-2-2-2m0 14H4v-3H2v3c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-3h-2z"
+        />
+        <path
+          d="M14.89 7.55c-.34-.68-1.45-.68-1.79 0L10 13.76l-1.11-2.21A.988.988 0 0 0 8 11H2v2h5.38l1.72 3.45c.18.34.52.55.9.55s.72-.21.89-.55L14 10.24l1.11 2.21c.17.34.51.55.89.55h6v-2h-5.38z"
+        />
+      </symbol>
+      <symbol id="icon-document" viewBox="0 0 24 24">
+        <path
+          d="M8 16h8v2H8zm0-4h8v2H8zm6-10H6c-1.1 0-2 .9-2 2v16c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm4 18H6V4h7v5h5z"
+        />
+      </symbol>
+      <symbol id="icon-history" viewBox="0 0 24 24">
+        <path
+          d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9m-1 5v5l4.25 2.52.77-1.28-3.52-2.09V8z"
+        />
+      </symbol>
+      <symbol id="icon-task" viewBox="0 0 24 24">
+        <path
+          d="M22 5.18 10.59 16.6l-4.24-4.24 1.41-1.41 2.83 2.83 10-10zm-2.21 5.04c.13.57.21 1.17.21 1.78 0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8c1.58 0 3.04.46 4.28 1.25l1.44-1.44C16.1 2.67 14.13 2 12 2 6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10c0-1.19-.22-2.33-.6-3.39z"
+        />
+      </symbol>
+      <symbol id="icon-medication" viewBox="0 0 24 24">
+        <path
+          d="M10.5 15H8v-3h2.5V9.5h3V12H16v3h-2.5v2.5h-3zM19 8v11c0 1.1-.9 2-2 2H7c-1.1 0-2-.9-2-2V8c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2m-2 0H7v11h10zm1-5H6v2h12z"
+        />
+      </symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24">
+        <path d="M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z" />
+      </symbol>
+      <symbol id="icon-note" viewBox="0 0 24 24">
+        <path
+          d="M19 5v9h-5v5H5V5zm0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h10l6-6V5c0-1.1-.9-2-2-2m-7 11H7v-2h5zm5-4H7V8h10z"
+        />
+      </symbol>
+      <symbol id="icon-alert" viewBox="0 0 24 24">
+        <path
+          d="M10.01 21.01c0 1.1.89 1.99 1.99 1.99s1.99-.89 1.99-1.99zM12 6c2.76 0 5 2.24 5 5v7H7v-7c0-2.76 2.24-5 5-5m0-4.5c-.83 0-1.5.67-1.5 1.5v1.17C7.36 4.85 5 7.65 5 11v6l-2 2v1h18v-1l-2-2v-6c0-3.35-2.36-6.15-5.5-6.83V3c0-.83-.67-1.5-1.5-1.5M11 8h2v4h-2zm0 6h2v2h-2z"
+        />
+      </symbol>
+    </svg>
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+    <a class="skip-link" href="#main">Skip to content</a>
 
-  body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    background: var(--white);
-    color: var(--ink);
-    overflow-x: hidden;
-  }
-
-  nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.1rem 5%;
-    border-bottom: 1px solid var(--slate-border);
-    background: rgba(255,255,255,0.95);
-    backdrop-filter: blur(8px);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-
-  .logo {
-    font-family: 'Sora', sans-serif;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--slate);
-    letter-spacing: -0.02em;
-  }
-  .logo span { color: var(--sky); }
-
-  .nav-cta {
-    background: var(--sky);
-    color: #fff;
-    border: none;
-    padding: 0.5rem 1.2rem;
-    border-radius: 8px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.875rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-  .nav-cta:hover { background: var(--sky-mid); }
-
-  /* HERO */
-  .hero {
-    background: linear-gradient(180deg, var(--sky-pale) 0%, var(--white) 100%);
-    border-bottom: 1px solid var(--slate-border);
-    padding: 5.5rem 5% 5rem;
-    text-align: center;
-  }
-
-  .hero-inner { max-width: 780px; margin: 0 auto; }
-
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--sky-light);
-    color: var(--sky-dark);
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 0.3rem 0.9rem;
-    border-radius: 20px;
-    margin-bottom: 1.75rem;
-    border: 1px solid #BAE6FD;
-    letter-spacing: 0.02em;
-    animation: fadeUp 0.5s ease both;
-  }
-
-  .hero-badge::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    background: var(--sky);
-    border-radius: 50%;
-    animation: pulse 2s infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(0.8); }
-  }
-
-  h1 {
-    font-family: 'Sora', sans-serif;
-    font-size: clamp(2.2rem, 5vw, 3.5rem);
-    font-weight: 700;
-    line-height: 1.12;
-    letter-spacing: -0.03em;
-    color: var(--ink);
-    margin-bottom: 1.25rem;
-    animation: fadeUp 0.5s ease 0.1s both;
-  }
-
-  h1 span { color: var(--sky); }
-
-  .hero-sub {
-    font-size: 1.05rem;
-    color: var(--ink-soft);
-    line-height: 1.72;
-    max-width: 580px;
-    margin: 0 auto 2.75rem;
-    font-weight: 400;
-    animation: fadeUp 0.5s ease 0.2s both;
-  }
-
-  /* TWO SIDED SIGNUP */
-  .dual-signup {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    max-width: 640px;
-    margin: 0 auto 1rem;
-    animation: fadeUp 0.5s ease 0.3s both;
-  }
-
-  .signup-box {
-    border: 1.5px solid var(--slate-border-dark);
-    border-radius: 12px;
-    padding: 1.25rem;
-    background: var(--white);
-    text-align: left;
-    transition: border-color 0.2s;
-  }
-  .signup-box:hover { border-color: var(--sky); }
-  .signup-box.provider { border-top: 3px solid var(--sky); }
-  .signup-box.family { border-top: 3px solid var(--slate); }
-
-  .signup-box-label {
-    font-family: 'Sora', sans-serif;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    margin-bottom: 0.25rem;
-  }
-  .provider .signup-box-label { color: var(--sky-dark); }
-  .family .signup-box-label { color: var(--slate); }
-
-  .signup-box-desc {
-    font-size: 0.78rem;
-    color: var(--ink-muted);
-    margin-bottom: 0.85rem;
-    line-height: 1.4;
-  }
-
-  .email-row {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .email-input {
-    width: 100%;
-    padding: 0.6rem 0.8rem;
-    border: 1.5px solid var(--slate-border-dark);
-    border-radius: 7px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.85rem;
-    background: var(--white);
-    color: var(--ink);
-    outline: none;
-    transition: border-color 0.2s;
-  }
-  .email-input:focus { border-color: var(--sky); }
-  .email-input::placeholder { color: var(--ink-muted); }
-
-  .submit-btn {
-    width: 100%;
-    border: none;
-    padding: 0.6rem 1rem;
-    border-radius: 7px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: opacity 0.2s, transform 0.1s;
-  }
-  .submit-btn:active { transform: scale(0.98); }
-  .provider .submit-btn { background: var(--sky); color: #fff; }
-  .provider .submit-btn:hover { background: var(--sky-mid); }
-  .family .submit-btn { background: var(--slate); color: #fff; }
-  .family .submit-btn:hover { background: var(--slate-mid); }
-
-  .success-msg {
-    display: none;
-    font-size: 0.82rem;
-    font-weight: 600;
-    padding: 0.5rem 0.7rem;
-    border-radius: 7px;
-    text-align: center;
-  }
-  .provider .success-msg { background: var(--sky-light); color: var(--sky-dark); }
-  .family .success-msg { background: var(--slate-light); color: var(--slate); }
-
-  .form-note {
-    font-size: 0.75rem;
-    color: var(--ink-muted);
-    text-align: center;
-    animation: fadeUp 0.5s ease 0.35s both;
-  }
-
-  .social-proof {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 2.5rem;
-    font-size: 0.81rem;
-    color: var(--ink-muted);
-    animation: fadeUp 0.5s ease 0.4s both;
-  }
-
-  .avatars { display: flex; }
-  .avatar {
-    width: 27px; height: 27px;
-    border-radius: 50%;
-    border: 2px solid var(--white);
-    margin-left: -7px;
-    font-size: 10px; font-weight: 700;
-    display: flex; align-items: center; justify-content: center;
-    color: #fff;
-  }
-  .avatar:first-child { margin-left: 0; }
-  .av1 { background: #0EA5E9; }
-  .av2 { background: #334155; }
-  .av3 { background: #0284C7; }
-  .av4 { background: #475569; }
-
-  /* STATS */
-  .stats-bar { background: var(--slate); padding: 1.75rem 5%; }
-  .stats-inner {
-    max-width: 860px; margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 12px;
-    overflow: hidden;
-  }
-  .stat { background: var(--slate); padding: 1.25rem 1.5rem; text-align: center; }
-  .stat-num {
-    font-family: 'Sora', sans-serif;
-    font-size: 1.75rem; font-weight: 700;
-    color: var(--sky);
-    letter-spacing: -0.03em;
-    line-height: 1; margin-bottom: 0.3rem;
-  }
-  .stat-label { font-size: 0.8rem; color: #94A3B8; font-weight: 400; }
-
-  @media (max-width: 600px) {
-    .stats-inner { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  /* HOW IT WORKS */
-  .how {
-    max-width: 900px; margin: 0 auto;
-    padding: 5rem 5%;
-  }
-
-  .how-header { text-align: center; margin-bottom: 3rem; }
-
-  .section-label {
-    font-size: 0.7rem; font-weight: 700;
-    letter-spacing: 0.12em; text-transform: uppercase;
-    margin-bottom: 0.75rem; display: block;
-    color: var(--sky-mid);
-  }
-
-  h2 {
-    font-family: 'Sora', sans-serif;
-    font-size: clamp(1.5rem, 3vw, 2.2rem);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    color: var(--ink); line-height: 1.2;
-  }
-
-  .two-col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-  }
-
-  .side-card {
-    border-radius: 14px;
-    padding: 2rem;
-    border: 1px solid var(--slate-border);
-  }
-  .side-card.provider-card { background: var(--sky-pale); border-color: #BAE6FD; }
-  .side-card.family-card { background: var(--slate-light); border-color: var(--slate-border-dark); }
-
-  .side-card-title {
-    font-family: 'Sora', sans-serif;
-    font-size: 1rem; font-weight: 700;
-    margin-bottom: 1.25rem;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .provider-card .side-card-title { color: var(--sky-dark); }
-  .family-card .side-card-title { color: var(--slate); }
-
-  .side-card-icon {
-    width: 32px; height: 32px;
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 15px;
-  }
-  .provider-card .side-card-icon { background: var(--sky-light); }
-  .family-card .side-card-icon { background: #E2E8F0; }
-
-  .step-list { display: flex; flex-direction: column; gap: 0.85rem; }
-
-  .step {
-    display: flex; gap: 10px; align-items: flex-start;
-  }
-
-  .step-num {
-    width: 22px; height: 22px;
-    border-radius: 50%;
-    font-size: 11px; font-weight: 700;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0; margin-top: 1px;
-  }
-  .provider-card .step-num { background: var(--sky); color: #fff; }
-  .family-card .step-num { background: var(--slate); color: #fff; }
-
-  .step-text { font-size: 0.875rem; color: var(--ink-soft); line-height: 1.5; }
-  .step-text strong { color: var(--ink); font-weight: 600; }
-
-  /* PROBLEM */
-  .problem {
-    background: var(--off-white);
-    border-top: 1px solid var(--slate-border);
-    border-bottom: 1px solid var(--slate-border);
-    padding: 5rem 5%; text-align: center;
-  }
-  .problem-inner { max-width: 680px; margin: 0 auto; }
-
-  .problem h2 { margin-bottom: 1.1rem; }
-
-  .problem p {
-    font-size: 1rem; color: var(--ink-soft);
-    line-height: 1.75; margin-bottom: 0.85rem;
-  }
-
-  .pain-points {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.85rem; margin-top: 2.5rem;
-    text-align: left;
-    max-width: 860px;
-    margin-left: auto; margin-right: auto;
-  }
-
-  .pain-point {
-    background: var(--white);
-    border: 1px solid var(--slate-border);
-    border-radius: 10px; padding: 1.25rem;
-  }
-  .pain-point-icon { font-size: 1.25rem; margin-bottom: 0.5rem; }
-  .pain-point-text { font-size: 0.855rem; color: var(--ink-soft); line-height: 1.55; }
-
-  @media (max-width: 700px) { .pain-points { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 400px) { .pain-points { grid-template-columns: 1fr; } }
-
-  /* CTA */
-  .cta-section {
-    background: var(--sky);
-    padding: 5.5rem 5%; text-align: center;
-  }
-  .cta-inner { max-width: 600px; margin: 0 auto; }
-  .cta-section .section-label { color: rgba(255,255,255,0.7); }
-  .cta-section h2 {
-    font-family: 'Sora', sans-serif;
-    font-size: clamp(1.7rem, 3.5vw, 2.6rem);
-    font-weight: 700; letter-spacing: -0.025em;
-    margin-bottom: 1rem; color: #fff; line-height: 1.15;
-  }
-  .cta-section p {
-    font-size: 1rem; color: rgba(255,255,255,0.82);
-    margin-bottom: 2rem; line-height: 1.7;
-  }
-
-  .cta-dual {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    max-width: 560px;
-    margin: 0 auto 0.75rem;
-  }
-
-  .cta-box {
-    background: rgba(255,255,255,0.15);
-    border: 1.5px solid rgba(255,255,255,0.3);
-    border-radius: 12px; padding: 1.1rem;
-    text-align: left;
-  }
-
-  .cta-box-label {
-    font-size: 0.72rem; font-weight: 700;
-    letter-spacing: 0.06em; text-transform: uppercase;
-    color: rgba(255,255,255,0.7); margin-bottom: 0.6rem;
-  }
-
-  .cta-input {
-    width: 100%; padding: 0.6rem 0.8rem;
-    border: 1.5px solid rgba(255,255,255,0.4);
-    border-radius: 7px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.85rem;
-    background: rgba(255,255,255,0.15);
-    color: #fff; outline: none;
-    transition: border-color 0.2s;
-    margin-bottom: 6px;
-  }
-  .cta-input::placeholder { color: rgba(255,255,255,0.55); }
-  .cta-input:focus { border-color: rgba(255,255,255,0.8); }
-
-  .cta-btn {
-    width: 100%; background: #fff;
-    border: none; padding: 0.6rem 1rem;
-    border-radius: 7px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.82rem; font-weight: 700;
-    cursor: pointer; transition: opacity 0.2s;
-  }
-  .cta-btn:hover { opacity: 0.9; }
-  .provider-cta .cta-btn { color: var(--sky-dark); }
-  .family-cta .cta-btn { color: var(--slate); }
-
-  .cta-success {
-    display: none;
-    background: rgba(255,255,255,0.2);
-    border: 1px solid rgba(255,255,255,0.4);
-    color: #fff; padding: 0.6rem;
-    border-radius: 7px; font-size: 0.82rem;
-    font-weight: 600; text-align: center;
-  }
-
-  .cta-note { font-size: 0.77rem; color: rgba(255,255,255,0.6); margin-top: 0.75rem; }
-
-  footer {
-    border-top: 1px solid var(--slate-border);
-    padding: 1.4rem 5%;
-    display: flex; justify-content: space-between;
-    align-items: center; flex-wrap: wrap; gap: 0.5rem;
-  }
-  .footer-logo {
-    font-family: 'Sora', sans-serif;
-    font-size: 0.95rem; font-weight: 700;
-    color: var(--slate); letter-spacing: -0.01em;
-  }
-  .footer-logo span { color: var(--sky); }
-  .footer-note { font-size: 0.78rem; color: var(--ink-muted); }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @media (max-width: 620px) {
-    .dual-signup, .two-col, .cta-dual { grid-template-columns: 1fr; }
-    nav .nav-cta { display: none; }
-  }
-</style>
-</head>
-<body>
-
-<nav>
-  <div class="logo">AFH<span>Desk</span></div>
-  <button class="nav-cta" onclick="document.getElementById('provider-email').focus()">Join the waitlist</button>
-</nav>
-
-<section class="hero">
-  <div class="hero-inner">
-    <div class="hero-badge">Now accepting early access signups</div>
-    <h1>The marketplace for <span>adult family home</span> care</h1>
-    <p class="hero-sub">AFHDesk connects families searching for care with trusted adult family home providers and private caregivers — all in one place. Find the right fit, faster.</p>
-
-    <div class="dual-signup">
-      <div class="signup-box provider">
-        <div class="signup-box-label">I'm a provider</div>
-        <div class="signup-box-desc">AFH operator or private caregiver looking for clients</div>
-        <div class="email-row">
-          <input class="email-input" id="provider-email" type="email" placeholder="your@email.com" />
-          <button class="submit-btn" onclick="submitProvider()">Get early access</button>
-          <div class="success-msg" id="provider-success">✓ You're on the list!</div>
+    <div class="top-bar">
+      <div class="container top-bar-row">
+        <p>Care management software for adult family homes</p>
+        <a href="#demo">Contact</a
+        ><a class="top-bar-login" href="coming-soon.html">Login</a>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="container header-row">
+        <a class="logo" href="#top" aria-label="AFHDesk home"
+          ><svg aria-hidden="true"><use href="#logo-mark" /></svg
+          ><span>AFH<span class="logo-end">Desk</span></span></a
+        >
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <div class="nav-item">
+            <button
+              class="nav-link"
+              type="button"
+              aria-expanded="false"
+              aria-controls="product-panel"
+            >
+              Product
+            </button>
+            <div class="nav-panel" id="product-panel">
+              <ul class="container">
+                <li>
+                  <a href="#emar"
+                    ><strong>eMAR</strong
+                    ><span
+                      >Run each med pass and see what was given, refused, held
+                      or missed.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="#shift-counts"
+                    ><strong>Shift Counts</strong
+                    ><span
+                      >Count controlled meds with a witness and catch mismatches
+                      right away.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="#daily-care"
+                    ><strong>EHR</strong
+                    ><span
+                      >Care plans, assessments, vitals, notes and contacts for
+                      each resident.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="#tasks"
+                    ><strong>Tasks &amp; ADLs</strong
+                    ><span
+                      >Daily care that can ask for a vital, a note or an
+                      amount.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="#calendar"
+                    ><strong>Calendar</strong
+                    ><span
+                      >Appointments, care tasks and home chores on one
+                      calendar.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="#incidents"
+                    ><strong>Incidents</strong
+                    ><span
+                      >Report a fall or med error, then have the owner sign
+                      it.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="#due-dates"
+                    ><strong>Due Dates</strong
+                    ><span
+                      >Assessments, care plan reviews and documents coming
+                      due.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="#inspections"
+                    ><strong>Reports</strong
+                    ><span
+                      >Print the MAR, emergency sheet, care plan and more.</span
+                    ></a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+          <a class="nav-link" href="coming-soon.html">About Us</a>
+          <a class="nav-link" href="coming-soon.html">Pricing</a>
+          <div class="nav-item">
+            <button
+              class="nav-link"
+              type="button"
+              aria-expanded="false"
+              aria-controls="resources-panel"
+            >
+              Resources
+            </button>
+            <div class="nav-panel" id="resources-panel">
+              <ul class="container">
+                <li>
+                  <a href="#why"
+                    ><strong>Why AFHDesk</strong
+                    ><span>What makes it a fit for a small home.</span></a
+                  >
+                </li>
+                <li>
+                  <a href="#features"
+                    ><strong>All Features</strong
+                    ><span>A quick look at everything in the App.</span></a
+                  >
+                </li>
+                <li>
+                  <a href="#inspections"
+                    ><strong>Inspection Prep</strong
+                    ><span
+                      >How your daily records become the reports you hand
+                      over.</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="#demo"
+                    ><strong>Talk to Us</strong
+                    ><span>Ask a question or set up a demo.</span></a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+          <a class="nav-link nav-demo" href="#demo">Book a Demo</a>
+        </nav>
+        <div class="header-buttons">
+          <a class="button button-outline header-demo" href="#demo"
+            >Book a Demo</a
+          >
+          <a class="button button-primary" href="#demo">Get Started</a>
         </div>
+        <button
+          class="menu-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Menu"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#icon-menu" /></svg>
+        </button>
       </div>
-      <div class="signup-box family">
-        <div class="signup-box-label">I'm looking for care</div>
-        <div class="signup-box-desc">Family or individual searching for AFH placement</div>
-        <div class="email-row">
-          <input class="email-input" id="family-email" type="email" placeholder="your@email.com" />
-          <button class="submit-btn" onclick="submitFamily()">Get early access</button>
-          <div class="success-msg" id="family-success">✓ You're on the list!</div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="container hero-row">
+          <div class="hero-text">
+            <h1
+              class="headline"
+              aria-label="Software Built for Adult Family Homes"
+            >
+              <span class="headline-line" aria-hidden="true"
+                ><span class="headline-lead">Software Built for</span></span
+              >
+              <span class="headline-line" aria-hidden="true"
+                ><span class="headline-word">Adult Family Homes</span
+                ><svg
+                  class="headline-underline"
+                  viewBox="0 0 400 14"
+                  preserveAspectRatio="none"
+                >
+                  <path d="M4 9C90 3 240 2 396 7" /></svg
+              ></span>
+            </h1>
+            <p class="lead">
+              Medications, daily care, vitals, incidents and inspection reports,
+              all in one place. Your team always knows what's due and what's
+              done.
+            </p>
+            <div class="button-row">
+              <a class="button button-primary" href="#demo">Book a Demo</a>
+              <a class="button button-outline" href="#features">See Features</a>
+            </div>
+          </div>
+
+          <div
+            class="hero-picture"
+            role="img"
+            aria-label="The AFHDesk Residents page on a laptop, showing five residents, what needs attention, today's tasks and the next medications due."
+          >
+            <svg class="hero-house" viewBox="0 0 48 34" aria-hidden="true">
+              <path d="M4 20 L24 4 L44 20 M11 16 V32 M37 16 V32" />
+            </svg>
+            <div class="laptop" aria-hidden="true">
+              <div class="laptop-screen">
+                <div class="app">
+                  <div class="app-bar">
+                    <span>AFHDesk</span
+                    ><span class="app-bar-end"
+                      ><svg class="icon" aria-hidden="true">
+                        <use href="#icon-bell" /></svg
+                      ><b class="avatar avatar-light">MO</b>Maria Owner</span
+                    >
+                  </div>
+                  <div class="app-body">
+                    <ul class="app-menu">
+                      <li>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-home" /></svg
+                        >Home
+                      </li>
+                      <li class="is-selected">
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-residents" /></svg
+                        >Residents
+                      </li>
+                      <li>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-incident" /></svg
+                        >Incidents
+                      </li>
+                      <li>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-count" /></svg
+                        >Shift Count
+                      </li>
+                      <li>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-due" /></svg
+                        >Due Dates
+                      </li>
+                      <li>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-calendar" /></svg
+                        >Calendar
+                      </li>
+                      <li>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-print" /></svg
+                        >Reports
+                      </li>
+                    </ul>
+                    <div class="app-page">
+                      <p class="app-title">Residents</p>
+                      <div class="app-grid">
+                        <div class="panel panel-tall">
+                          <p class="panel-title">
+                            <i class="tint blue"
+                              ><svg class="icon" aria-hidden="true">
+                                <use href="#icon-residents" /></svg></i
+                            >Residents<em class="chip blue">5</em>
+                          </p>
+                          <div class="line">
+                            <b class="avatar">RM</b
+                            ><span
+                              >Rose Miller<small>Room 1 · 84 years</small></span
+                            ><em class="chip blue">Diabetic</em>
+                          </div>
+                          <div class="line">
+                            <b class="avatar">WH</b
+                            ><span
+                              >Walter Hayes<small
+                                >Room 2 · 79 years</small
+                              ></span
+                            >
+                          </div>
+                          <div class="line">
+                            <b class="avatar">JP</b
+                            ><span
+                              >June Park<small>Room 3 · 88 years</small></span
+                            ><em class="chip red">Fall Risk</em>
+                          </div>
+                          <div class="line">
+                            <b class="avatar">HC</b
+                            ><span
+                              >Henry Cole<small>Room 4 · 81 years</small></span
+                            >
+                          </div>
+                          <div class="line">
+                            <b class="avatar">AR</b
+                            ><span
+                              >Alma Reyes<small>Room 5 · 90 years</small></span
+                            >
+                          </div>
+                        </div>
+                        <div class="panel">
+                          <p class="panel-title">
+                            <i class="tint red"
+                              ><svg class="icon" aria-hidden="true">
+                                <use href="#icon-alert" /></svg></i
+                            >Needs Attention<em class="chip red">2</em>
+                          </p>
+                          <div class="line">
+                            <span>Walter Hayes<small>BP 162/94</small></span
+                            ><em class="chip red">Out of range</em>
+                          </div>
+                          <div class="line">
+                            <span
+                              >June Park<small>Metoprolol • 25 mg</small></span
+                            ><em class="chip red">Late</em>
+                          </div>
+                        </div>
+                        <div class="panel">
+                          <p class="panel-title">
+                            <i class="tint green"
+                              ><svg class="icon" aria-hidden="true">
+                                <use href="#icon-task" /></svg></i
+                            >Tasks Today<em class="chip green">2</em>
+                          </p>
+                          <div class="line">
+                            <span>Rose Miller<small>Shower assist</small></span
+                            ><em class="chip green">10:30 AM</em>
+                          </div>
+                          <div class="line">
+                            <span>Henry Cole<small>Short walk</small></span
+                            ><em class="chip green">11:00 AM</em>
+                          </div>
+                        </div>
+                        <div class="panel">
+                          <p class="panel-title">
+                            <i class="tint blue"
+                              ><svg class="icon" aria-hidden="true">
+                                <use href="#icon-medication" /></svg></i
+                            >Meds Due Next<em class="chip blue">2</em>
+                          </p>
+                          <div class="line">
+                            <span
+                              >Rose Miller<small
+                                >Metformin • 500 mg</small
+                              ></span
+                            ><em class="chip blue">12:00 PM</em>
+                          </div>
+                          <div class="line">
+                            <span>June Park<small>Artificial tears</small></span
+                            ><em class="chip blue">12:00 PM</em>
+                          </div>
+                        </div>
+                        <div class="panel">
+                          <p class="panel-title">
+                            <i class="tint violet"
+                              ><svg class="icon" aria-hidden="true">
+                                <use href="#icon-due" /></svg></i
+                            >Appointments<em class="chip violet">2</em>
+                          </p>
+                          <div class="line">
+                            <span>Alma Reyes<small>Checkup</small></span
+                            ><em class="chip violet">Tomorrow</em>
+                          </div>
+                          <div class="line">
+                            <span>Whole Home<small>Fire inspection</small></span
+                            ><em class="chip violet">In 8 days</em>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="float float-alert" aria-hidden="true">
+              <i class="tint red"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#icon-vitals" /></svg></i
+              ><span
+                >Vital Out of Range<strong class="red-text"
+                  >BP 162/94 · Room 2</strong
+                ></span
+              >
+            </div>
+            <div class="float float-dose" aria-hidden="true">
+              <i class="tint green"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" /></svg></i
+              ><span
+                >Dose Recorded<strong class="green-text"
+                  >Lisinopril 10 mg, 8:05 AM</strong
+                ></span
+              >
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
-    <p class="form-note">No credit card. No commitment. We'll email you when we're ready.</p>
+      </section>
 
-    <div class="social-proof">
-      <div class="avatars">
-        <div class="avatar av1">KO</div>
-        <div class="avatar av2">TS</div>
-        <div class="avatar av3">ZW</div>
-        <div class="avatar av4">NB</div>
-      </div>
-      <span>Join providers and families already on the waitlist</span>
-    </div>
-  </div>
-</section>
-
-<section class="stats-bar">
-  <div class="stats-inner">
-    <div class="stat">
-      <div class="stat-num">2</div>
-      <div class="stat-label">Sides of the marketplace</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">$0</div>
-      <div class="stat-label">To join the waitlist</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">1</div>
-      <div class="stat-label">Platform for all AFH care</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">Free</div>
-      <div class="stat-label">To search & browse</div>
-    </div>
-  </div>
-</section>
-
-<section class="how">
-  <div class="how-header">
-    <span class="section-label">How it works</span>
-    <h2>One platform, two sides</h2>
-  </div>
-  <div class="two-col">
-    <div class="side-card provider-card">
-      <div class="side-card-title">
-        <div class="side-card-icon">🏠</div>
-        For providers
-      </div>
-      <div class="step-list">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-text"><strong>Create your profile</strong> — list your home or services, availability, rates, certifications, and languages spoken.</div>
+      <section class="why" id="why">
+        <div class="container centered">
+          <h2 data-reveal="up">Why Choose AFHDesk</h2>
+          <p class="lead" data-reveal="up">
+            Made for small homes with a hands-on team, not adapted from hospital
+            software.
+          </p>
+          <ul class="pill-row" data-reveal-group>
+            <li>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-check" /></svg
+              >HIPAA-Compliant
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-check" /></svg
+              >Live Alerts
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-check" /></svg
+              >Every Change on Record
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-check" /></svg
+              >Inspection-Ready Reports
+            </li>
+          </ul>
         </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-text"><strong>Get discovered</strong> — families in your area search and find you based on their care needs and preferences.</div>
+      </section>
+
+      <section class="feature container" id="emar">
+        <div
+          class="picture picture-emar"
+          data-reveal="right"
+          role="img"
+          aria-label="A resident's med pass with one dose given, one late and one still to come, beside a shift count that matches."
+        >
+          <div class="backdrop" aria-hidden="true"></div>
+          <div class="sheet sheet-main" aria-hidden="true">
+            <p class="sheet-title">June Park<small>Med Pass · Today</small></p>
+            <p class="time">8:00 AM</p>
+            <div class="dose is-given">
+              <span
+                >Lisinopril • 10 mg<small
+                  >1 tablet · Taken for: Hypertension</small
+                ></span
+              ><em class="chip green">Given at 8:05 AM</em>
+            </div>
+            <div class="dose is-late">
+              <span
+                >Metoprolol • 25 mg<small
+                  >1 tablet · Taken for: Hypertension</small
+                ></span
+              ><em class="chip red">Late</em>
+            </div>
+            <p class="time">12:00 PM</p>
+            <div class="dose">
+              <span
+                >Artificial tears • 0.5%<small
+                  >1 drop in each eye · Taken for: Dry eyes</small
+                ></span
+              >
+            </div>
+          </div>
+          <div class="sheet sheet-small" aria-hidden="true">
+            <p class="sheet-title">
+              Shift Count<em class="chip green">Matched</em>
+            </p>
+            <p class="count-name">Lorazepam • 0.5 mg</p>
+            <dl class="count">
+              <div>
+                <dt>Expected</dt>
+                <dd>20</dd>
+              </div>
+              <div>
+                <dt>Counted</dt>
+                <dd>20</dd>
+              </div>
+            </dl>
+          </div>
         </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-text"><strong>Connect and fill beds</strong> — receive inquiries, message families directly, and confirm placements in the platform.</div>
+        <div class="feature-text" data-reveal="left">
+          <h2>An eMAR That Keeps Up With Med Pass</h2>
+          <p class="lead">
+            See what's due, record it in a few clicks, and catch late doses
+            before they're missed.
+          </p>
+          <ul class="check-list">
+            <li>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-check" /></svg
+              >Given, refused, held and missed doses
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-check" /></svg
+              >Allergy and duplicate ingredient warnings
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-check" /></svg
+              >Witnesses and shift counts for controlled meds
+            </li>
+          </ul>
         </div>
-      </div>
-    </div>
-    <div class="side-card family-card">
-      <div class="side-card-title">
-        <div class="side-card-icon">❤️</div>
-        For families
-      </div>
-      <div class="step-list">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-text"><strong>Describe your needs</strong> — tell us about your loved one's care requirements, location, budget, and preferences.</div>
+      </section>
+
+      <section class="feature feature-reversed container" id="daily-care">
+        <div
+          class="picture picture-care"
+          data-reveal="left"
+          role="img"
+          aria-label="A blood pressure trend chart, a progress note and a list of today's care tasks for one resident."
+        >
+          <div class="backdrop" aria-hidden="true"></div>
+          <div class="sheet sheet-main" aria-hidden="true">
+            <p class="sheet-title">
+              Blood Pressure<small>Walter Hayes · Last 7 days</small>
+            </p>
+            <p class="reading">
+              162/94 <small>mmHg</small><em class="chip red">Out of range</em>
+            </p>
+            <svg class="trend" viewBox="0 0 400 150">
+              <path class="trend-grid" d="M0 25H400M0 75H400M0 125H400" />
+              <polyline
+                class="trend-top"
+                points="10,64 73,58 137,66 200,55 263,60 327,48 390,24"
+              />
+              <polyline
+                class="trend-bottom"
+                points="10,122 73,119 137,124 200,118 263,120 327,112 390,102"
+              />
+              <circle class="trend-top-dot" cx="390" cy="24" r="6" />
+              <circle class="trend-bottom-dot" cx="390" cy="102" r="6" />
+            </svg>
+          </div>
+          <div class="sheet sheet-note" aria-hidden="true">
+            <p class="sheet-title">Progress Note</p>
+            <p>
+              Ate all of breakfast. Joined the group for music and was in good
+              spirits.
+            </p>
+            <small>9:40 AM · Alex Caregiver</small>
+          </div>
+          <div class="sheet sheet-tasks" aria-hidden="true">
+            <p class="sheet-title">Tasks &amp; ADLs</p>
+            <ul>
+              <li class="is-done">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" /></svg
+                >Morning care
+              </li>
+              <li class="is-done">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check" /></svg
+                >Breakfast
+              </li>
+              <li><i class="circle"></i>Short walk</li>
+            </ul>
+          </div>
         </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-text"><strong>Browse verified providers</strong> — search licensed AFH homes and vetted caregivers with real reviews and credentials.</div>
+        <div class="feature-text" data-reveal="right">
+          <h2>Daily Care in One Chart</h2>
+          <p class="lead">
+            Each resident's care plan, tasks, vitals and notes sit together, so
+            the next shift picks up where the last one left off.
+          </p>
+          <ul class="check-list">
+            <li>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-check" /></svg
+              >Care plans and assessments with review dates
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-check" /></svg
+              >Vital trends with ranges you set
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-check" /></svg
+              >Progress notes that keep every edit
+            </li>
+          </ul>
         </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-text"><strong>Find the right fit</strong> — message providers, schedule tours, and make confident placement decisions.</div>
+      </section>
+
+      <section class="grid-section container" id="features">
+        <div class="centered">
+          <h2 data-reveal="up">Everything Your Home Runs On</h2>
+          <p class="lead" data-reveal="up">
+            The safety work comes first, with the daily running of the home
+            right beside it.
+          </p>
         </div>
+        <ul class="card-grid" data-reveal-group>
+          <li id="tasks">
+            <i class="tint blue"
+              ><svg class="icon" aria-hidden="true">
+                <use href="#icon-task" /></svg
+            ></i>
+            <h3>Tasks and ADLs</h3>
+            <p>
+              Daily care lists that can ask for a vital, a note or an amount
+              before they're done.
+            </p>
+          </li>
+          <li>
+            <i class="tint blue"
+              ><svg class="icon" aria-hidden="true">
+                <use href="#icon-bell" /></svg
+            ></i>
+            <h3>Live Alerts</h3>
+            <p>
+              Missed doses, low meds and overdue tasks show up in the app as
+              they happen.
+            </p>
+          </li>
+          <li id="incidents">
+            <i class="tint blue"
+              ><svg class="icon" aria-hidden="true">
+                <use href="#icon-incident" /></svg
+            ></i>
+            <h3>Incident Reports</h3>
+            <p>
+              Staff report what happened. Owners review it and sign on screen.
+            </p>
+          </li>
+          <li id="calendar">
+            <i class="tint blue"
+              ><svg class="icon" aria-hidden="true">
+                <use href="#icon-calendar" /></svg
+            ></i>
+            <h3>Calendar</h3>
+            <p>
+              Appointments, care tasks and home chores in month, week, day or
+              list view.
+            </p>
+          </li>
+          <li id="due-dates">
+            <i class="tint blue"
+              ><svg class="icon" aria-hidden="true">
+                <use href="#icon-due" /></svg
+            ></i>
+            <h3>Due Dates</h3>
+            <p>
+              See which assessments, care plans and documents are overdue or
+              coming up.
+            </p>
+          </li>
+          <li id="shift-counts">
+            <i class="tint blue"
+              ><svg class="icon" aria-hidden="true">
+                <use href="#icon-count" /></svg
+            ></i>
+            <h3>Shift Counts</h3>
+            <p>
+              Count controlled meds with a witness. Owners hear about any
+              mismatch.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="inspections" id="inspections">
+        <svg
+          class="inspections-mark"
+          viewBox="0 0 48 42"
+          aria-hidden="true"
+          data-reveal="draw"
+        >
+          <path pathLength="1" d="M11 32V15L24 4L37 15V32" />
+          <path pathLength="1" d="M4 20L24 4L44 20" />
+          <rect x="2" y="33" width="44" height="7" rx="3.5" />
+        </svg>
+        <div class="inspections-body">
+          <div class="container">
+            <h2 data-reveal="up">Ready When the Inspector Knocks</h2>
+            <p class="lead" data-reveal="up">
+              Records build up as your team works, so there's no binder to catch
+              up on.
+            </p>
+            <ul class="point-row" data-reveal-group>
+              <li>
+                <i class="tint blue"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#icon-bell" /></svg
+                ></i>
+                <div>
+                  <h3>Stay Ahead of Renewals</h3>
+                  <p>
+                    Reminders before licenses, documents and reviews come due.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <i class="tint blue"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#icon-history" /></svg
+                ></i>
+                <div>
+                  <h3>Know Who Did What</h3>
+                  <p>
+                    An audit log records who viewed or changed resident records.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <i class="tint blue"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#icon-print" /></svg
+                ></i>
+                <div>
+                  <h3>Print It on the Spot</h3>
+                  <p>Preview any report, then print it or save it as a PDF.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="hub-card" data-reveal="up">
+              <div
+                class="hub"
+                role="img"
+                aria-label="One resident record produces six reports: medication record, care plan, vital signs, emergency sheet, progress notes and incident report."
+              >
+                <svg
+                  class="hub-lines"
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M50 50V10M50 50V90M50 50L20 30M50 50L80 30M50 50L20 70M50 50L80 70"
+                  />
+                </svg>
+                <div class="hub-center" aria-hidden="true">
+                  <svg><use href="#logo-mark" /></svg>One Record
+                </div>
+                <span class="spoke spoke-1" aria-hidden="true"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#icon-medication" /></svg
+                  >Medication Record</span
+                >
+                <span class="spoke spoke-2" aria-hidden="true"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#icon-document" /></svg
+                  >Care Plan</span
+                >
+                <span class="spoke spoke-3" aria-hidden="true"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#icon-vitals" /></svg
+                  >Vital Signs</span
+                >
+                <span class="spoke spoke-4" aria-hidden="true"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#icon-alert" /></svg
+                  >Emergency Sheet</span
+                >
+                <span class="spoke spoke-5" aria-hidden="true"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#icon-note" /></svg
+                  >Progress Notes</span
+                >
+                <span class="spoke spoke-6" aria-hidden="true"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#icon-incident" /></svg
+                  >Incident Report</span
+                >
+              </div>
+              <div class="hub-text">
+                <h3>Write it once. Print it anywhere it's needed.</h3>
+                <ul class="check-list">
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-check" /></svg
+                    >The month's medication record, with every dose not given
+                    listed
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-check" /></svg
+                    >An emergency sheet ready to go with a resident to the
+                    hospital
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-check" /></svg
+                    >Expiring documents and shift counts for the whole home
+                  </li>
+                </ul>
+                <a class="text-link" href="#demo">See it in a demo</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo" id="demo">
+        <svg
+          class="demo-wave"
+          viewBox="0 0 1440 60"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d="M0 30C240 0 480 0 720 30S1200 60 1440 30V60H0Z" />
+        </svg>
+        <div class="demo-body">
+          <div class="container centered">
+            <h2 data-reveal="up">See AFHDesk for Your Home</h2>
+            <p class="lead" data-reveal="up">
+              We'll walk you through a med pass, a resident's chart and the
+              reports you print for an inspection.
+            </p>
+            <!-- The only place the demo email address is set. -->
+            <a
+              class="button button-light"
+              href="mailto:demo@afhdesk.example?subject=AFHDesk%20demo"
+              >Book a Demo</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <div>
+          <a class="logo" href="#top" aria-label="AFHDesk home">
+            <svg aria-hidden="true"><use href="#logo-mark" /></svg>
+            <span>AFH<span class="logo-end">Desk</span></span>
+          </a>
+          <p>Care management software for adult family homes.</p>
+        </div>
+        <nav aria-label="Footer">
+          <a href="#emar">eMAR</a>
+          <a href="#daily-care">Daily Care</a>
+          <a href="#features">Features</a>
+          <a href="#inspections">Inspections</a>
+          <a href="#demo">Book a Demo</a>
+        </nav>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="problem">
-  <div class="problem-inner">
-    <span class="section-label">The problem</span>
-    <h2>Finding quality AFH care is broken</h2>
-    <p>Families searching for adult family home placement have no good way to compare options. Word of mouth, outdated state directories, and cold calls to homes — that's the current process. It's slow, stressful, and opaque.</p>
-    <p>Providers on the other side have no modern way to market available beds or reach the families that need them most.</p>
-    <div class="pain-points">
-      <div class="pain-point">
-        <div class="pain-point-icon">🔍</div>
-        <div class="pain-point-text">No central place to search and compare AFH providers</div>
+      <div class="container footer-end">
+        <p>© 2026 AFHDesk</p>
+        <p>Screens on this page show sample data.</p>
       </div>
-      <div class="pain-point">
-        <div class="pain-point-icon">📋</div>
-        <div class="pain-point-text">State directories are outdated and hard to navigate</div>
-      </div>
-      <div class="pain-point">
-        <div class="pain-point-icon">🏠</div>
-        <div class="pain-point-text">Providers fill beds through word of mouth with no marketing tools</div>
-      </div>
-      <div class="pain-point">
-        <div class="pain-point-icon">⏳</div>
-        <div class="pain-point-text">Placement takes weeks — families need answers faster</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="cta-section">
-  <div class="cta-inner">
-    <span class="section-label">Early access</span>
-    <h2>Be among the first on AFHDesk</h2>
-    <p>We're building for both sides. Sign up and we'll keep you in the loop — early members get priority access and a say in what we build first.</p>
-
-    <div class="cta-dual">
-      <div class="cta-box provider-cta">
-        <div class="cta-box-label">I'm a provider</div>
-        <input class="cta-input" id="cta-provider-email" type="email" placeholder="your@email.com" />
-        <button class="cta-btn" onclick="submitCtaProvider()">Join as provider</button>
-        <div class="cta-success" id="cta-provider-success">✓ You're on the list!</div>
-      </div>
-      <div class="cta-box family-cta">
-        <div class="cta-box-label">I'm looking for care</div>
-        <input class="cta-input" id="cta-family-email" type="email" placeholder="your@email.com" />
-        <button class="cta-btn" onclick="submitCtaFamily()">Join as family</button>
-        <div class="cta-success" id="cta-family-success">✓ You're on the list!</div>
-      </div>
-    </div>
-    <p class="cta-note">No credit card. No spam. Unsubscribe anytime.</p>
-  </div>
-</section>
-
-<footer>
-  <div class="footer-logo">AFH<span>Desk</span></div>
-  <div class="footer-note">The adult family home marketplace · AFHDesk.com</div>
-</footer>
-
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBowJ02SrJ17qQo5d9by_jL9nVYtlLD9sc",
-    authDomain: "afhdesk-waitlist.firebaseapp.com",
-    projectId: "afhdesk-waitlist",
-    storageBucket: "afhdesk-waitlist.firebasestorage.app",
-    messagingSenderId: "305559165867",
-    appId: "1:305559165867:web:42ca167310dd2d070510ee"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-
-  async function saveEmail(email, type) {
-    await addDoc(collection(db, "waitlist"), {
-      email,
-      type,
-      createdAt: serverTimestamp(),
-      source: "landing-page"
-    });
-  }
-
-  function showSuccess(inputId, successId) {
-    document.getElementById(inputId).style.display = 'none';
-    document.getElementById(successId).style.display = 'block';
-  }
-
-  async function submitProvider() {
-    const input = document.getElementById('provider-email');
-    const email = input.value.trim();
-    if (!email || !email.includes('@')) { input.style.borderColor = '#0EA5E9'; return; }
-    try { await saveEmail(email, 'provider'); } catch(e) { console.error(e); }
-    input.style.display = 'none';
-    document.querySelector('#provider-email + button, .provider .submit-btn').style.display = 'none';
-    document.getElementById('provider-success').style.display = 'block';
-  }
-
-  async function submitFamily() {
-    const input = document.getElementById('family-email');
-    const email = input.value.trim();
-    if (!email || !email.includes('@')) { input.style.borderColor = '#334155'; return; }
-    try { await saveEmail(email, 'family'); } catch(e) { console.error(e); }
-    input.style.display = 'none';
-    document.getElementById('family-success').style.display = 'block';
-  }
-
-  async function submitCtaProvider() {
-    const input = document.getElementById('cta-provider-email');
-    const email = input.value.trim();
-    if (!email || !email.includes('@')) { input.style.borderColor = 'rgba(255,255,255,0.8)'; return; }
-    try { await saveEmail(email, 'provider'); } catch(e) { console.error(e); }
-    input.style.display = 'none';
-    document.getElementById('cta-provider-success').style.display = 'block';
-  }
-
-  async function submitCtaFamily() {
-    const input = document.getElementById('cta-family-email');
-    const email = input.value.trim();
-    if (!email || !email.includes('@')) { input.style.borderColor = 'rgba(255,255,255,0.8)'; return; }
-    try { await saveEmail(email, 'family'); } catch(e) { console.error(e); }
-    input.style.display = 'none';
-    document.getElementById('cta-family-success').style.display = 'block';
-  }
-
-  ['provider','family'].forEach(t => {
-    document.getElementById(`${t}-email`).addEventListener('keydown', e => {
-      if (e.key === 'Enter') t === 'provider' ? submitProvider() : submitFamily();
-    });
-    document.getElementById(`cta-${t}-email`).addEventListener('keydown', e => {
-      if (e.key === 'Enter') t === 'provider' ? submitCtaProvider() : submitCtaFamily();
-    });
-  });
-
-  window.submitProvider = submitProvider;
-  window.submitFamily = submitFamily;
-  window.submitCtaProvider = submitCtaProvider;
-  window.submitCtaFamily = submitCtaFamily;
-</script>
-
-</body>
+    </footer>
+  </body>
 </html>
