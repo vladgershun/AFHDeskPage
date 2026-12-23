@@ -454,7 +454,7 @@ a {
 /* Every size inside the laptop is in em, so the whole screen scales like an image. */
 .laptop {
   position: relative;
-  font-size: 1.42cqw;
+  font-size: 1.28cqw;
 }
 
 .laptop-screen {
@@ -472,133 +472,301 @@ a {
   box-shadow: 0 1.6em 2.4em -0.8em rgb(15 23 42 / 0.35);
 }
 
+/* The colors in the picture are the App's own. */
 .app {
+  --app-divider: #cbd5e1;
+  --app-muted: #64748b;
   border-radius: 0.8em 0.8em 0 0;
   background: var(--page);
   line-height: 1.35;
   overflow: hidden;
 }
 
+.accent-red {
+  --accent: #d32f2f;
+  --accent-text: #c62828;
+}
+
+.accent-green {
+  --accent: #2e7d32;
+  --accent-text: #1b5e20;
+}
+
+.accent-violet {
+  --accent: #8b5cf6;
+  --accent-text: #6140ac;
+}
+
+.accent-blue {
+  --accent: #0ea5e9;
+  --accent-text: #0a73a3;
+}
+
+.accent-orange {
+  --accent: #ed6c02;
+  --accent-text: #c2500a;
+}
+
+.accent-slate {
+  --accent: #334155;
+  --accent-text: #334155;
+}
+
 .app-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0.7em 1.4em;
-  background: var(--blue);
-  color: #fff;
-  font-weight: 500;
+  gap: 1.3em;
+  padding: 0.9em 1.4em 0.3em;
+  color: #475569;
+}
+
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  color: var(--slate);
+  font-size: 1.15em;
+  font-weight: 600;
+}
+
+.app-logo svg {
+  width: 1.5em;
+  height: 1.3em;
 }
 
 .app-bar-end {
   display: flex;
   align-items: center;
-  gap: 0.7em;
+  gap: 1.1em;
+  margin-left: auto;
+}
+
+.app-bell {
+  position: relative;
+  display: flex;
+}
+
+.app-bell em {
+  position: absolute;
+  top: -0.7em;
+  right: -0.7em;
+  display: grid;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  background: #d32f2f;
+  color: #fff;
+  font-size: 0.7em;
+  font-style: normal;
 }
 
 .app-body {
   display: grid;
-  grid-template-columns: 11.5em minmax(0, 1fr);
+  grid-template-columns: 11.3em minmax(0, 1fr);
 }
 
 .app-menu {
-  padding: 1em 0.6em;
-  border-right: 1px solid var(--line);
-  background: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 1em 0.8em 0.8em 0;
 }
 
 .app-menu li {
   display: flex;
   align-items: center;
   gap: 0.7em;
-  padding: 0.65em 0.7em;
-  border-radius: 0.7em;
+  padding: 0.42em 0.5em 0.42em 1.2em;
   white-space: nowrap;
 }
 
+.app-menu li .icon {
+  color: #64748b;
+}
+
 .app-menu .is-selected {
-  background: var(--blue-tint);
-  color: var(--blue-deep);
+  border-radius: 0 999px 999px 0;
+  background: linear-gradient(90deg, #3eb7ed, #0c94d1);
+  box-shadow: 0 0.15em 0.4em rgb(15 23 42 / 0.25);
+  color: #fff;
+}
+
+.app-menu .is-selected .icon {
+  color: inherit;
+}
+
+.app-menu .app-menu-section {
+  gap: 0.7em;
+  padding: 0.55em 0 0.3em;
+  color: var(--app-muted);
+  font-size: 0.72em;
+  text-transform: uppercase;
+}
+
+.app-menu-section::before,
+.app-menu-section::after {
+  content: "";
+  width: 1em;
+  height: 1px;
+  background: var(--app-divider);
+}
+
+.app-menu-section::after {
+  flex: 1;
+}
+
+.app-menu .app-menu-home {
+  margin-top: auto;
+}
+
+.app-menu .app-home {
+  gap: 0.5em;
+  padding: 0.3em 0 0 0.7em;
+  font-weight: 500;
+}
+
+.app-home .icon {
+  margin-left: auto;
 }
 
 .app-page {
-  padding: 1.2em 1.4em 1.6em;
+  padding: 1em 1.4em 1.6em 0.8em;
 }
 
 .app-title {
-  margin-bottom: 0.7em;
-  font-size: 1.35em;
+  font-size: 1.5em;
+  line-height: 1.3;
+}
+
+.app-date {
+  margin-bottom: 0.9em;
+  color: var(--app-muted);
 }
 
 .app-grid {
   display: grid;
-  grid-template-columns: 1.1fr 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.9em;
 }
 
 .panel {
-  padding: 0.9em 1em 0.4em;
   border-radius: 0.8em;
   background: #fff;
   box-shadow: var(--shadow);
-}
-
-.panel-tall {
-  grid-row: span 2;
+  overflow: hidden;
 }
 
 .panel-title {
   display: flex;
   align-items: center;
-  gap: 0.6em;
-  padding-bottom: 0.4em;
+  gap: 0.7em;
+  margin-bottom: 0.3em;
+  padding: 0.65em 1em;
+  border-bottom: 1px solid var(--app-divider);
+  background: color-mix(in srgb, var(--accent) 14%, #fff);
   font-weight: 500;
   white-space: nowrap;
 }
 
-.panel-title .chip,
-.line .chip {
+.panel-title i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2em;
+  height: 2em;
+  border-radius: 0.5em;
+  background: var(--accent);
+  color: #fff;
+}
+
+.view-all {
   margin-left: auto;
+  color: var(--blue);
+  font-size: 0.8em;
+  font-style: normal;
 }
 
 .line {
   display: flex;
   align-items: center;
-  gap: 0.6em;
+  gap: 0.7em;
+  margin-inline: 1em;
   padding-block: 0.6em;
 }
 
 .line + .line {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--app-divider);
 }
 
-.line span {
+.line > span {
+  flex: 1;
   white-space: nowrap;
-}
-
-.panel-tall .line {
-  padding-block: 0.85em;
+  font-weight: 500;
 }
 
 .app small {
   font-size: 0.86em;
 }
 
-.avatar {
+.line > span small {
+  color: var(--app-muted);
+  font-weight: 400;
+}
+
+.avatar,
+.badge {
   display: grid;
   place-items: center;
   flex: none;
   width: 2.5em;
   height: 2.5em;
   border-radius: 50%;
-  background: var(--blue-deep);
-  color: #fff;
   font-size: 0.86em;
   font-weight: 500;
 }
 
+.avatar {
+  background: #3eb7ed;
+  color: #fff;
+}
+
 .avatar-light {
-  background: #fff;
-  color: var(--blue-deep);
+  background: #cfeaf8;
+  color: #0a73a3;
+}
+
+.badge {
+  background: color-mix(in srgb, var(--accent) 12%, #fff);
+  color: var(--accent);
+}
+
+.label,
+.pill {
+  flex: none;
+  padding: 0.25em 0.6em;
+  border-radius: 0.45em;
+  background: color-mix(in srgb, var(--accent) 12%, #fff);
+  color: var(--accent-text);
+  font-size: 0.76em;
+  font-style: normal;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.pill {
+  border-radius: 0.8em;
+  font-size: 0.86em;
+}
+
+.pill small {
+  color: inherit;
+}
+
+.label-outline {
+  border: 1px solid var(--accent);
+  background: none;
+  font-weight: 400;
 }
 
 .chip {
@@ -609,10 +777,6 @@ a {
   font-style: normal;
   font-weight: 500;
   white-space: nowrap;
-}
-
-.app .chip {
-  border-radius: 0.5em;
 }
 
 .tint {
@@ -676,7 +840,7 @@ a {
 }
 
 .float-dose {
-  bottom: -7%;
+  bottom: -14%;
   left: -2%;
 }
 
@@ -1812,9 +1976,9 @@ a {
     padding: 24px;
   }
 
-  /* The side menu and resident list are hidden so the text stays large enough to read. */
+  /* The side menu and the last two cards are hidden so the text stays large enough to read. */
   .laptop {
-    font-size: 2.5cqw;
+    font-size: 2.2cqw;
   }
 
   .app-body {
@@ -1822,8 +1986,12 @@ a {
   }
 
   .app-menu,
-  .panel-tall {
+  .is-wide-only {
     display: none;
+  }
+
+  .app-page {
+    padding-left: 1.4em;
   }
 
   .app-grid {
@@ -1940,6 +2108,64 @@ a {
           stroke-linejoin="round"
         />
         <rect x="2" y="33" width="44" height="7" rx="3.5" fill="#334155" />
+      </symbol>
+      <symbol id="icon-board" viewBox="0 0 24 24">
+        <path d="M7 7h2v10H7zm4 0h2v5h-2zm4 0h2v8h-2z" />
+        <path
+          d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m0 16H5V5h14z"
+        />
+      </symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24">
+        <path
+          d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2M12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8"
+        />
+        <path d="M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z" />
+      </symbol>
+      <symbol id="icon-form" viewBox="0 0 24 24">
+        <path
+          d="M13 11H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2h9zM4 9h7V6H4zm11 11H4c-1.1 0-2-.9-2-2v-3c0-1.1.9-2 2-2h11zM4 18h9v-3H4zm18-9h-2l2-5h-7v7h2v9zM4.75 17.25h1.5v-1.5h-1.5zm0-9h1.5v-1.5h-1.5z"
+        />
+      </symbol>
+      <symbol id="icon-visitor" viewBox="0 0 24 24">
+        <path d="M14 12h4v1.5h-4zm0 3h4v1.5h-4z" />
+        <path
+          d="M20 7h-5V4c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2m-9 0V4h2v5h-2zm9 13H4V9h5c0 1.1.9 2 2 2h2c1.1 0 2-.9 2-2h5z"
+        />
+        <path d="M7.5 13.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0" />
+        <path
+          d="M11.08 16.18c-.64-.28-1.34-.43-2.08-.43s-1.44.15-2.08.43c-.56.24-.92.78-.92 1.39V18h6v-.43c0-.61-.36-1.15-.92-1.39"
+        />
+      </symbol>
+      <symbol id="icon-switch" viewBox="0 0 24 24">
+        <path
+          d="M12 5.83 15.17 9l1.41-1.41L12 3 7.41 7.59 8.83 9zm0 12.34L8.83 15l-1.41 1.41L12 21l4.59-4.59L15.17 15z"
+        />
+      </symbol>
+      <symbol id="icon-pin" viewBox="0 0 24 24">
+        <path
+          d="M16 9V4h1c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3"
+        />
+      </symbol>
+      <symbol id="icon-dark-mode" viewBox="0 0 24 24">
+        <path
+          d="M9.37 5.51c-.18.64-.27 1.31-.27 1.99 0 4.08 3.32 7.4 7.4 7.4.68 0 1.35-.09 1.99-.27C17.45 17.19 14.93 19 12 19c-3.86 0-7-3.14-7-7 0-2.93 1.81-5.45 4.37-6.49M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1"
+        />
+      </symbol>
+      <symbol id="icon-supply" viewBox="0 0 24 24">
+        <path
+          d="M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2m-1 18H5V9h14zm1-13H4V4h16z"
+        />
+        <path d="M9 12h6v2H9z" />
+      </symbol>
+      <symbol id="icon-urgent" viewBox="0 0 24 24">
+        <path
+          d="M11 15h2v2h-2zm0-8h2v6h-2zm.99-5C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2M12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8"
+        />
+      </symbol>
+      <symbol id="icon-open-incident" viewBox="0 0 24 24">
+        <path
+          d="M11 15h2v2h-2zm0-8h2v6h-2zm8-4h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5c-.14 0-.27.01-.4.04-.39.08-.74.28-1.01.55-.18.18-.33.4-.43.64-.1.23-.16.49-.16.77v14c0 .27.06.54.16.78s.25.45.43.64c.27.27.62.47 1.01.55.13.02.26.03.4.03h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m-7-.25c.41 0 .75.34.75.75s-.34.75-.75.75-.75-.34-.75-.75.34-.75.75-.75M19 19H5V5h14z"
+        />
       </symbol>
       <symbol id="icon-residents" viewBox="0 0 24 24">
         <path
@@ -2231,7 +2457,7 @@ a {
           <div
             class="hero-picture"
             role="img"
-            aria-label="The AFHDesk Residents page on a laptop, showing five residents, what needs attention, today's tasks and the next medications due."
+            aria-label="The AFHDesk Home page on a laptop, with cards for what needs attention, today's tasks, upcoming appointments, the next medications due, refills and open incidents."
           >
             <svg class="hero-house" viewBox="0 0 48 34" aria-hidden="true">
               <path d="M4 20 L24 4 L44 20 M11 16 V32 M37 16 V32" />
@@ -2240,21 +2466,30 @@ a {
               <div class="laptop-screen">
                 <div class="app">
                   <div class="app-bar">
-                    <span>AFHDesk</span
+                    <span class="app-logo"
+                      ><svg aria-hidden="true"><use href="#logo-mark" /></svg
+                      ><span>AFH<span class="logo-end">Desk</span></span></span
+                    ><svg class="icon" aria-hidden="true">
+                      <use href="#icon-pin" /></svg
+                    ><svg class="icon" aria-hidden="true">
+                      <use href="#icon-dark-mode" /></svg
                     ><span class="app-bar-end"
-                      ><svg class="icon" aria-hidden="true">
-                        <use href="#icon-bell" /></svg
-                      ><b class="avatar avatar-light">MO</b>Maria Owner</span
+                      ><span class="app-bell"
+                        ><svg class="icon" aria-hidden="true">
+                          <use href="#icon-bell" /></svg
+                        ><em>2</em></span
+                      ><b class="avatar avatar-light">MO</b></span
                     >
                   </div>
                   <div class="app-body">
                     <ul class="app-menu">
-                      <li>
+                      <li class="is-selected">
                         <svg class="icon" aria-hidden="true">
                           <use href="#icon-home" /></svg
                         >Home
                       </li>
-                      <li class="is-selected">
+                      <li class="app-menu-section">Care</li>
+                      <li>
                         <svg class="icon" aria-hidden="true">
                           <use href="#icon-residents" /></svg
                         >Residents
@@ -2269,11 +2504,7 @@ a {
                           <use href="#icon-count" /></svg
                         >Narcotic Count
                       </li>
-                      <li>
-                        <svg class="icon" aria-hidden="true">
-                          <use href="#icon-due" /></svg
-                        >Due Dates
-                      </li>
+                      <li class="app-menu-section">Schedule</li>
                       <li>
                         <svg class="icon" aria-hidden="true">
                           <use href="#icon-calendar" /></svg
@@ -2281,119 +2512,210 @@ a {
                       </li>
                       <li>
                         <svg class="icon" aria-hidden="true">
+                          <use href="#icon-due" /></svg
+                        >Due Dates
+                      </li>
+                      <li>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-board" /></svg
+                        >Task Board
+                      </li>
+                      <li>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-clock" /></svg
+                        >Timesheets
+                      </li>
+                      <li class="app-menu-section">Records</li>
+                      <li>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-form" /></svg
+                        >Forms
+                      </li>
+                      <li>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-visitor" /></svg
+                        >Visitors
+                      </li>
+                      <li>
+                        <svg class="icon" aria-hidden="true">
                           <use href="#icon-print" /></svg
                         >Reports
                       </li>
+                      <li class="app-menu-section app-menu-home">Home</li>
+                      <li class="app-home">
+                        <b class="avatar">MA</b>Maria's AFH<svg
+                          class="icon"
+                          aria-hidden="true"
+                        >
+                          <use href="#icon-switch" />
+                        </svg>
+                      </li>
                     </ul>
                     <div class="app-page">
-                      <p class="app-title">Residents</p>
+                      <p class="app-title">Good morning, Maria</p>
+                      <p class="app-date">Tuesday, March 10 · Maria's AFH</p>
                       <div class="app-grid">
-                        <div class="panel panel-tall">
+                        <div class="panel accent-red">
                           <p class="panel-title">
-                            <i class="tint blue"
+                            <i
                               ><svg class="icon" aria-hidden="true">
-                                <use href="#icon-residents" /></svg></i
-                            >Residents<em class="chip blue">5</em>
+                                <use href="#icon-alert" /></svg></i
+                            >Needs Attention
+                          </p>
+                          <div class="line">
+                            <i class="badge"
+                              ><svg class="icon" aria-hidden="true">
+                                <use href="#icon-urgent" /></svg></i
+                            ><span>Walter Hayes<small>BP 162/94</small></span
+                            ><em class="label">Vital out of range</em>
+                          </div>
+                          <div class="line">
+                            <i class="badge"
+                              ><svg class="icon" aria-hidden="true">
+                                <use href="#icon-urgent" /></svg></i
+                            ><span
+                              >June Park<small>Metoprolol • 25 mg</small></span
+                            ><em class="label">Late dose</em>
+                          </div>
+                          <div class="line">
+                            <i class="badge"
+                              ><svg class="icon" aria-hidden="true">
+                                <use href="#icon-urgent" /></svg></i
+                            ><span>Henry Cole<small>Evening walk</small></span
+                            ><em class="label">Missed task</em>
+                          </div>
+                        </div>
+                        <div class="panel accent-green">
+                          <p class="panel-title">
+                            <i
+                              ><svg class="icon" aria-hidden="true">
+                                <use href="#icon-task" /></svg></i
+                            >Tasks Today<em class="view-all">View all (8)</em>
+                          </p>
+                          <div class="line">
+                            <b class="avatar">RM</b
+                            ><span>Rose Miller<small>Shower</small></span
+                            ><em class="pill">10:30 AM</em>
+                          </div>
+                          <div class="line">
+                            <b class="avatar">HC</b
+                            ><span>Henry Cole<small>Short walk</small></span
+                            ><em class="pill">11:00 AM</em>
+                          </div>
+                          <div class="line">
+                            <b class="avatar">AR</b
+                            ><span
+                              >Alma Reyes<small>Lunch assistance</small></span
+                            ><em class="pill">12:00 PM</em>
+                          </div>
+                        </div>
+                        <div class="panel accent-violet">
+                          <p class="panel-title">
+                            <i
+                              ><svg class="icon" aria-hidden="true">
+                                <use href="#icon-due" /></svg></i
+                            >Upcoming Appointments
+                          </p>
+                          <div class="line">
+                            <b class="avatar">AR</b
+                            ><span
+                              >Alma Reyes<small>Podiatrist visit</small></span
+                            ><em class="pill"><small>Today</small>2:00 PM</em>
+                          </div>
+                          <div class="line">
+                            <b class="avatar">HC</b
+                            ><span>Henry Cole<small>Checkup</small></span
+                            ><em class="pill"
+                              ><small>Tomorrow</small>10:30 AM</em
+                            >
+                          </div>
+                          <div class="line">
+                            <i class="badge"
+                              ><svg class="icon" aria-hidden="true">
+                                <use href="#icon-home" /></svg></i
+                            ><span>Facility<small>Fire inspection</small></span
+                            ><em class="pill"
+                              ><small>In 8 days</small>11:00 AM</em
+                            >
+                          </div>
+                        </div>
+                        <div class="panel accent-blue">
+                          <p class="panel-title">
+                            <i
+                              ><svg class="icon" aria-hidden="true">
+                                <use href="#icon-medication" /></svg></i
+                            >Meds Due Next<em class="view-all">View all (6)</em>
                           </p>
                           <div class="line">
                             <b class="avatar">RM</b
                             ><span
-                              >Rose Miller<small>Room 1 · 84 years</small></span
-                            ><em class="chip blue">Diabetic</em>
+                              >Rose Miller<small
+                                >Metformin • 500 mg</small
+                              ></span
+                            ><em class="pill">12:00 PM</em>
+                          </div>
+                          <div class="line">
+                            <b class="avatar">JP</b
+                            ><span
+                              >June Park<small
+                                >Artificial tears • 0.5%</small
+                              ></span
+                            ><em class="pill">12:00 PM</em>
+                          </div>
+                          <div class="line">
+                            <b class="avatar">AR</b
+                            ><span
+                              >Alma Reyes<small>Donepezil • 5 mg</small></span
+                            ><em class="pill">8:00 PM</em>
+                          </div>
+                        </div>
+                        <div class="panel accent-orange is-wide-only">
+                          <p class="panel-title">
+                            <i
+                              ><svg class="icon" aria-hidden="true">
+                                <use href="#icon-supply" /></svg></i
+                            >Refills &amp; Expiring
+                          </p>
+                          <div class="line">
+                            <b class="avatar">AR</b
+                            ><span
+                              >Alma Reyes<small>Donepezil • 5 mg</small></span
+                            ><em class="label label-outline">5 doses left</em>
                           </div>
                           <div class="line">
                             <b class="avatar">WH</b
                             ><span
                               >Walter Hayes<small
-                                >Room 2 · 79 years</small
+                                >Lisinopril • 10 mg</small
                               ></span
-                            >
+                            ><em class="label label-outline">9 doses left</em>
                           </div>
                           <div class="line">
-                            <b class="avatar">JP</b
+                            <b class="avatar">RM</b
                             ><span
-                              >June Park<small>Room 3 · 88 years</small></span
-                            ><em class="chip red">Fall Risk</em>
+                              >Rose Miller<small>Insulin lispro</small></span
+                            ><em class="label label-outline"
+                              >Expires in 15 days</em
+                            >
+                          </div>
+                        </div>
+                        <div class="panel accent-slate is-wide-only">
+                          <p class="panel-title">
+                            <i
+                              ><svg class="icon" aria-hidden="true">
+                                <use href="#icon-open-incident" /></svg></i
+                            >Open Incidents
+                          </p>
+                          <div class="line">
+                            <b class="avatar">JP</b
+                            ><span>June Park<small>Fall · Today</small></span
+                            ><em class="label accent-orange">Draft</em>
                           </div>
                           <div class="line">
                             <b class="avatar">HC</b
                             ><span
-                              >Henry Cole<small>Room 4 · 81 years</small></span
-                            >
-                          </div>
-                          <div class="line">
-                            <b class="avatar">AR</b
-                            ><span
-                              >Alma Reyes<small>Room 5 · 90 years</small></span
-                            >
-                          </div>
-                        </div>
-                        <div class="panel">
-                          <p class="panel-title">
-                            <i class="tint red"
-                              ><svg class="icon" aria-hidden="true">
-                                <use href="#icon-alert" /></svg></i
-                            >Needs Attention<em class="chip red">2</em>
-                          </p>
-                          <div class="line">
-                            <span>Walter Hayes<small>BP 162/94</small></span
-                            ><em class="chip red">Out of range</em>
-                          </div>
-                          <div class="line">
-                            <span
-                              >June Park<small>Metoprolol • 25 mg</small></span
-                            ><em class="chip red">Late</em>
-                          </div>
-                        </div>
-                        <div class="panel">
-                          <p class="panel-title">
-                            <i class="tint green"
-                              ><svg class="icon" aria-hidden="true">
-                                <use href="#icon-task" /></svg></i
-                            >Tasks Today<em class="chip green">2</em>
-                          </p>
-                          <div class="line">
-                            <span>Rose Miller<small>Shower assist</small></span
-                            ><em class="chip green">10:30 AM</em>
-                          </div>
-                          <div class="line">
-                            <span>Henry Cole<small>Short walk</small></span
-                            ><em class="chip green">11:00 AM</em>
-                          </div>
-                        </div>
-                        <div class="panel">
-                          <p class="panel-title">
-                            <i class="tint blue"
-                              ><svg class="icon" aria-hidden="true">
-                                <use href="#icon-medication" /></svg></i
-                            >Meds Due Next<em class="chip blue">2</em>
-                          </p>
-                          <div class="line">
-                            <span
-                              >Rose Miller<small
-                                >Metformin • 500 mg</small
-                              ></span
-                            ><em class="chip blue">12:00 PM</em>
-                          </div>
-                          <div class="line">
-                            <span>June Park<small>Artificial tears</small></span
-                            ><em class="chip blue">12:00 PM</em>
-                          </div>
-                        </div>
-                        <div class="panel">
-                          <p class="panel-title">
-                            <i class="tint violet"
-                              ><svg class="icon" aria-hidden="true">
-                                <use href="#icon-due" /></svg></i
-                            >Appointments<em class="chip violet">2</em>
-                          </p>
-                          <div class="line">
-                            <span>Alma Reyes<small>Checkup</small></span
-                            ><em class="chip violet">Tomorrow</em>
-                          </div>
-                          <div class="line">
-                            <span>Whole Home<small>Fire inspection</small></span
-                            ><em class="chip violet">In 8 days</em>
+                              >Henry Cole<small>Fall · 4 days ago</small></span
+                            ><em class="label accent-violet">Finalized</em>
                           </div>
                         </div>
                       </div>
