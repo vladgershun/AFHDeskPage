@@ -1425,12 +1425,12 @@ main {
   margin-right: 10px;
 }
 
-/* The ocean at the bottom of every page. */
+/* The ocean at the bottom of every page. Wide screens crop only the water below the boat and the island. */
 .footer-scene {
   display: block;
   width: 100%;
   min-height: 210px;
-  max-height: 480px;
+  max-height: max(480px, 23vw);
   margin-top: 16px;
   aspect-ratio: 1600 / 420;
 }
@@ -4041,7 +4041,7 @@ main {
   <svg
     class="footer-scene"
     viewBox="0 0 1600 420"
-    preserveAspectRatio="xMidYMax slice"
+    preserveAspectRatio="xMidYMin slice"
     aria-hidden="true"
   >
     <g class="clouds" fill="#e0f2fe">
