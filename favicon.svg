@@ -1,0 +1,5 @@
+<!-- The AFHDesk house over a heartbeat line, shown in the browser tab. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -3 48 48">
+  <path d="M4 20 L24 4 L44 20 M11 16 V28 M37 16 V28" fill="none" stroke="#0EA5E9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <path stroke="#334155" d="M4 35 H13.5 L18.5 24 L23.5 39 L28 30.5 L30.5 35 H44" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
