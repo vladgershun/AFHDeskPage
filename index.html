@@ -604,6 +604,7 @@ main {
 .at-ground-left.is-home,
 .at-ground-right.is-home {
   width: 30%;
+  max-width: 150px;
   aspect-ratio: 170 / 130;
 }
 
@@ -967,6 +968,15 @@ main {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   padding: 72px 6% 32px;
+}
+
+/* The cards reach both sides, so the house stands below them. */
+.picture-care:has(.is-home) {
+  padding-bottom: 116px;
+}
+
+.picture-care .is-home {
+  width: 22%;
 }
 
 .picture-care .sheet-main {
@@ -1845,7 +1855,7 @@ main {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
 }
 
@@ -1891,7 +1901,7 @@ main {
   height: auto;
   margin-block: 32px;
   border-radius: var(--radius-large);
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
 }
 
@@ -2622,18 +2632,13 @@ main {
     padding: 24px;
   }
 
-  /* The screen is zoomed in, so its text stays large enough to read. */
+  /* The laptop fills the width of a phone, so its screen is as large as it can be. */
+  .hero-picture {
+    margin-inline: -12px;
+  }
+
   .laptop {
-    font-size: 2cqw;
-  }
-
-  .laptop-view {
-    aspect-ratio: 10 / 9;
-  }
-
-  .laptop-view img {
-    width: 165%;
-    max-width: none;
+    font-size: 1.4cqw;
   }
 
   .dose-actions em:not(.is-give) {
@@ -2654,9 +2659,28 @@ main {
     height: 96px;
   }
 
-  .at-ground-left,
-  .at-ground-right {
-    bottom: 0;
+  /* The house stands clear of the cards above it. */
+  .picture:has(.is-home) {
+    padding-bottom: 92px;
+  }
+
+  .at-ground-left.is-home {
+    left: 2%;
+  }
+
+  .at-ground-right.is-home {
+    right: 2%;
+  }
+
+  .at-ground-left.is-home,
+  .at-ground-right.is-home {
+    width: 28%;
+  }
+
+  /* A phone has no room beside the laptop for a whole house. */
+  .hero-picture .at-left:not(.is-pines),
+  .hero-picture .at-right.is-home {
+    display: none;
   }
 
   .footer-links {
@@ -2664,18 +2688,19 @@ main {
   }
 
   .float {
-    padding: 8px 12px;
-    font-size: 0.8125rem;
+    gap: 8px;
+    padding: 6px 10px;
+    font-size: 0.75rem;
   }
 
   .float-alert {
-    top: -40px;
-    right: 0;
+    top: -46px;
+    right: 4px;
   }
 
   .float-dose {
     bottom: -40px;
-    left: 0;
+    left: 4px;
   }
 
   .picture-emar,
@@ -4973,7 +4998,7 @@ main {
     aria-label="A resident's care plan with three care needs and its next review date."
   >
     <div class="backdrop" aria-hidden="true"></div>
-    <svg class="deco at-ground-right is-home" aria-hidden="true">
+    <svg class="deco at-ground-left is-home" aria-hidden="true">
       <use href="#deco-home" /></svg
     ><svg class="deco at-corner-left" aria-hidden="true">
       <use href="#deco-cloud" />
@@ -6263,7 +6288,7 @@ main {
     aria-label="A fall report with where it happened, the injury and who was told."
   >
     <div class="backdrop" aria-hidden="true"></div>
-    <svg class="deco at-ground-right is-home" aria-hidden="true">
+    <svg class="deco at-ground-left is-home" aria-hidden="true">
       <use href="#deco-home" /></svg
     ><svg class="deco at-corner-left" aria-hidden="true">
       <use href="#deco-cloud" />
@@ -7112,7 +7137,7 @@ main {
     aria-label="A monthly medication record with initials for each day."
   >
     <div class="backdrop" aria-hidden="true"></div>
-    <svg class="deco at-ground-right is-home" aria-hidden="true">
+    <svg class="deco at-ground-left is-home" aria-hidden="true">
       <use href="#deco-home" /></svg
     ><svg class="deco at-corner-left" aria-hidden="true">
       <use href="#deco-cloud" />
@@ -8304,7 +8329,7 @@ main {
     aria-label="A door poster with a QR code beside the check-in page on a phone."
   >
     <div class="backdrop" aria-hidden="true"></div>
-    <svg class="deco at-ground-right is-home" aria-hidden="true">
+    <svg class="deco at-ground-left is-home" aria-hidden="true">
       <use href="#deco-home" /></svg
     ><svg class="deco at-corner-left" aria-hidden="true">
       <use href="#deco-cloud" />
